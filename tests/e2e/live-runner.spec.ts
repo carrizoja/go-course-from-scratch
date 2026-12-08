@@ -11,14 +11,20 @@ async function signIn(page: Page, userId: string) {
   await page.getByLabel(/Demo user id/).fill(userId);
   await page.getByRole('button', { name: /Sign in with GitHub/ }).click();
   await expect(page).toHaveURL(/\/dashboard/);
+  // TzSync reloads the dashboard once to persist the tz cookie; let it settle.
+  await page.waitForLoadState('networkidle');
 }
 
 async function gotoLesson(page: Page, url: string) {
-  try {
-    await page.goto(url);
-  } catch {
-    await page.goto(url); // dev-server first-compile aborts are transient
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await page.goto(url);
+    } catch {
+      continue; // dev-server first-compile aborts are transient
+    }
+    if (page.url().endsWith(url)) return;
   }
+  await page.goto(url);
 }
 
 async function replaceCode(page: Page, code: string) {

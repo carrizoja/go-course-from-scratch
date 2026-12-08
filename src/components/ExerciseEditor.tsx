@@ -149,12 +149,13 @@ export default function ExerciseEditor({ exerciseId, lessonId, blockId, title, i
 
   return (
     <section aria-label={`Code exercise: ${title}`} className="rounded border border-slate-300 p-4 dark:border-slate-700" data-block={blockId}>
-      <h3 className="font-semibold">{title}</h3>
+      <h2 className="font-semibold">{title}</h2>
       <p className="mt-1 text-sm">{instructions}</p>
 
       <div
         ref={hostRef}
         className="mt-3 min-h-40 rounded border border-slate-400 bg-white font-mono text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 [&_.cm-editor]:rounded [&_.cm-scroller]:font-mono"
+        role="group"
         aria-label="Go code editor"
       />
 
