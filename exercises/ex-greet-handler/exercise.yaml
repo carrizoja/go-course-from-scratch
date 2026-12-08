@@ -1,0 +1,8 @@
+id: ex-greet-handler
+title: Greet by query parameter
+mode: tests
+instructions: 'Implement GreetHandler: respond 200 with `hello, <name>` where name
+  comes from the ?name= query parameter, defaulting to "world".'
+topics:
+- testing
+- httptest

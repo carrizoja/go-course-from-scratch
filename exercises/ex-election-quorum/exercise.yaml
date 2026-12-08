@@ -1,0 +1,8 @@
+id: ex-election-quorum
+title: Winner by quorum
+mode: tests
+instructions: 'Implement ElectionWinner: count votes in order; the first candidate
+  reaching quorum wins. Return "" if nobody reaches quorum.'
+topics:
+- raft
+- election

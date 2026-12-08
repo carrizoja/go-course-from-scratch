@@ -1,0 +1,49 @@
+id: level-4-concurrency/channels
+title: Channels
+description: Typed pipes for passing values between goroutines.
+order: 2
+topics:
+- channels
+blocks:
+- id: t1
+  type: text
+  body: 'Channels are typed: `chan int` carries ints. Send with `ch <- v`, receive
+    with `v := <-ch`. Unbuffered channels synchronize sender and receiver; buffered
+    ones let the sender run ahead up to the buffer size. Closing a channel signals
+    no more values.
+
+
+    ```go
+
+    ch := make(chan string, 1)
+
+    ch <- "result"
+
+    msg := <-ch
+
+    ```
+
+
+    Only the sender closes a channel. Ranging over a channel stops when it is closed
+    and drained. Sending on a closed channel panics, as does closing twice.'
+- id: d1
+  type: diagram
+  title: Goroutines communicating through a channel
+  alt: Diagram showing two goroutines with arrows sending and receiving values through
+    a channel between them
+  description: 'Producer goroutine --send--> chan int --receive--> consumer goroutine.
+    The channel is the rendezvous point: values flow one way, and ownership of each
+    value moves with the send.'
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: receive one value from ch. ___'
+  blanks:
+  - - v := <-ch
+    - v:=<-ch
+  explanation: Receiving is `v := <-ch`.
+- id: x1
+  type: exercise
+  exerciseId: ex-collect-channel
+  title: Collect n values from a channel
+  instructions: Implement Collect so it reads exactly n values from ch (in arrival
+    order) and returns them as a slice. n may be 0.

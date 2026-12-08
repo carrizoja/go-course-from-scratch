@@ -1,0 +1,45 @@
+id: level-3-interfaces-and-testing/embedding-and-composition
+title: Embedding and composition
+description: Compose structs by embedding; promote fields and methods.
+order: 2
+topics:
+- embedding
+- composition
+blocks:
+- id: t1
+  type: text
+  body: 'Embedding a struct inside another promotes its fields and methods: `type
+    Employee struct { Person; ID int }` lets e.Name work. Composition through embedding
+    keeps types focused while reusing behavior, without inheritance.
+
+
+    ```go
+
+    type Person struct{ Name string }
+
+    func (p Person) Greet() string { return "hi, " + p.Name }
+
+
+    type Employee struct { Person; ID int }
+
+    ```
+
+
+    Promoted fields can be shadowed by outer fields of the same name. Embedding a
+    pointer (`*Person`) shares the inner value; embedding a value copies it.'
+- id: q1
+  type: mcq
+  prompt: With `type Employee struct { Person; ID int }`, how do you read the person's
+    name?
+  options:
+  - e.Name
+  - e.Person().Name
+  - e.GetName()
+  correctIndex: 0
+  explanation: Embedded fields are promoted, so e.Name accesses Person.Name.
+- id: x1
+  type: exercise
+  exerciseId: ex-employee-introduce
+  title: Implement an embedded method
+  instructions: Implement Employee.Introduce so it returns "Name (#ID)", e.g. "Ana
+    (#7)". Person and Employee types are given.

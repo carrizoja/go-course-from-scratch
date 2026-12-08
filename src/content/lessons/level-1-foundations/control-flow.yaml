@@ -1,0 +1,31 @@
+id: level-1-foundations/control-flow
+title: Control flow
+description: 'Branches and loops: if, for, and switch.'
+order: 3
+topics:
+- control-flow
+- conditionals
+blocks:
+- id: t1
+  type: text
+  body: "Go has a single loop keyword, `for`, which covers counting loops, condition\
+    \ loops, and range loops. `if` needs no parentheses around its condition, and\
+    \ a `switch` needs no `break` because cases do not fall through.\n\n```go\nfor\
+    \ i := 1; i <= 3; i++ {\n\tfmt.Println(\"tick\", i)\n}\n```\n\nA `for` with only\
+    \ a condition is Go's `while`. A `for` with no condition at all loops forever\
+    \ until a `break` or `return`."
+- id: q1
+  type: mcq
+  prompt: What does this loop print? `for i := 0; i < 2; i++ { fmt.Print(i) }`
+  options:
+  - '012'
+  - '01'
+  - '10'
+  correctIndex: 1
+  explanation: i takes the values 0 and 1, so the output is 01.
+- id: x1
+  type: exercise
+  exerciseId: ex-grade-letter
+  title: Write the grade function
+  instructions: Implement Grade so scores of 90+ are "A", 80+ are "B", 70+ are "C",
+    60+ are "D", and anything else is "F".

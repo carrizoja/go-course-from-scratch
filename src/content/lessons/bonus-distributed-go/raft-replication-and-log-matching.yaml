@@ -1,0 +1,43 @@
+id: bonus-distributed-go/raft-replication-and-log-matching
+title: Raft replication and log matching (bonus)
+description: 'The Log Matching Property: same prefix, same entries.'
+order: 3
+topics:
+- raft
+- replication
+blocks:
+- id: t1
+  type: text
+  body: 'Raft leaders replicate log entries to followers with AppendEntries RPCs carrying
+    prevLogIndex/prevLogTerm. The Log Matching Property guarantees: if two logs have
+    entries with the same index and term, the logs are identical up to that index.
+    Followers delete conflicting suffixes and append the leader''s entries.
+
+
+    ```go
+
+    leader log:  [1:a 2:b 3:c]
+
+    follower log: [1:a 2:b 3:X] --match--> [1:a 2:b 3:c]
+
+    ```
+
+
+    Commitment follows replication: an entry is committed once stored on a majority,
+    and only committed entries are applied to the state machine. That is what makes
+    Pulse''s check history durable across leader changes.'
+- id: q1
+  type: mcq
+  prompt: When may a leader commit an entry?
+  options:
+  - Once stored on a majority of servers
+  - Immediately when appended locally
+  - Only after a new election
+  correctIndex: 0
+  explanation: Commitment requires the entry on a majority, so it survives crashes.
+- id: x1
+  type: exercise
+  exerciseId: ex-common-prefix
+  title: Measure the common log prefix
+  instructions: 'Implement CommonPrefix: the number of leading equal entries between
+    a and b. Different first entries give 0; equal logs give their length.'

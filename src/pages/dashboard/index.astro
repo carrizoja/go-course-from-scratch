@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Heatmap from '../../components/Heatmap';
+import TzSync from '../../components/TzSync';
+import { getCourseMap } from '../../adapters/curriculumLoader.js';
+import { getRepository } from '../../lib/server.js';
+import { buildReport } from '../../domain/reports.js';
+import { completionKeySet, deriveLesson } from '../../domain/progress.js';
+import { MILESTONES, shippedCount } from '../../domain/milestones.js';
+import { lessonById } from '../../domain/curriculum.js';
+
+export const prerender = false;
+
+const user = Astro.locals.user!;
+const map = getCourseMap();
+const repo = getRepository(Astro);
+const [completions, attempts, milestoneRecords] = await Promise.all([
+  repo.listCompletions(user.id),
+  repo.listAttempts(user.id),
+  repo.listMilestones(user.id),
+]);
+const timeZone = Astro.cookies.get('tz')?.value ? decodeURIComponent(Astro.cookies.get('tz')!.value) : 'UTC';
+const report = buildReport({ completions, attempts }, map, { timeZone });
+const continueLesson = report.continueLessonId ? lessonById(map, report.continueLessonId) : undefined;
+const milestoneStatuses: Record<string, string> = Object.fromEntries(
+  milestoneRecords.map((m) => [m.milestoneId, m.status]),
+);
+const shipped = shippedCount(milestoneStatuses);
+const percent = (r: number | null) => (r === null ? 'No attempts yet' : `${Math.round(r * 100)}%`);
+const firstLesson = map.orderedLessons[0];
+const completedIds = completionKeySet(completions);
+---
+
+<BaseLayout title="Dashboard">
+  <TzSync client:load />
+  <h1 class="text-3xl font-bold">Your dashboard</h1>
+  <p class="mt-1 opacity-80">Signed in as {user.name ?? user.githubLogin ?? user.email}</p>
+
+  <section aria-labelledby="overall-heading" class="mt-6">
+    <h2 id="overall-heading" class="text-xl font-semibold">Overall progress</h2>
+    <p class="mt-1 text-4xl font-bold">{report.course.percent}%</p>
+    <div class="mt-2 h-3 overflow-hidden rounded bg-slate-200 dark:bg-slate-800" role="progressbar" aria-valuenow={report.course.percent} aria-valuemin="0" aria-valuemax="100" aria-label={`Overall course completion ${report.course.percent}%`}>
+      <div class="h-full bg-brand" style={`width: ${report.course.percent}%`}></div>
+    </div>
+    {report.course.percent === 0 && firstLesson && (
+      <p class="mt-2"><a href={`/lessons/${firstLesson.id}`} class="font-medium underline">Start Level 1</a></p>
+    )}
+    {continueLesson && report.course.percent > 0 && (
+      <p class="mt-3 rounded bg-slate-100 px-3 py-2 dark:bg-slate-900">
+        Continue: <a href={`/lessons/${continueLesson.id}`} class="font-semibold underline">{continueLesson.title}</a>
+      </p>
+    )}
+  </section>
+
+  <section aria-labelledby="levels-heading" class="mt-8">
+    <h2 id="levels-heading" class="text-xl font-semibold">Progress by level</h2>
+    <ul class="mt-3 space-y-3">
+      {report.course.levels.map((lv) => (
+        <li>
+          <div class="flex items-baseline gap-2">
+            <span class="font-medium">{lv.level.title}</span>
+            {lv.level.optional ? (
+              <span class="text-sm font-medium">Optional — {lv.percent}%</span>
+            ) : (
+              <span class="text-sm">{lv.percent}%</span>
+            )}
+            <span class="text-sm opacity-70">({lv.completed}/{lv.total} blocks)</span>
+          </div>
+          <div class="mt-1 h-2 overflow-hidden rounded bg-slate-200 dark:bg-slate-800" role="progressbar" aria-valuenow={lv.percent} aria-valuemin="0" aria-valuemax="100" aria-label={`${lv.level.title} completion ${lv.percent}%`}>
+            <div class="h-full bg-brand" style={`width: ${lv.percent}%`}></div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="streak-heading" class="mt-8">
+    <h2 id="streak-heading" class="text-xl font-semibold">Streak</h2>
+    <div class="mt-2 flex gap-4">
+      <p class="rounded bg-slate-100 px-4 py-3 dark:bg-slate-900">Current streak: <strong>{report.streaks.current} days</strong></p>
+      <p class="rounded bg-slate-100 px-4 py-3 dark:bg-slate-900">Longest streak: <strong>{report.streaks.longest} days</strong></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="heatmap-heading" class="mt-8">
+    <h2 id="heatmap-heading" class="text-xl font-semibold">Activity — last 26 weeks</h2>
+    <div class="mt-2 overflow-x-auto pb-2">
+      <Heatmap client:load days={report.heatmap} weekly={report.weeklySummary} />
+    </div>
+  </section>
+
+  <section aria-labelledby="accuracy-heading" class="mt-8 grid gap-6 md:grid-cols-2">
+    <div>
+      <h2 id="accuracy-heading" class="text-xl font-semibold">First-try pass rate</h2>
+      <p class="mt-2 text-3xl font-bold">{percent(report.firstTryPassRate)}</p>
+      <p class="text-sm opacity-70">{report.attemptedExercises} exercises attempted</p>
+    </div>
+    <div>
+      <h2 class="text-xl font-semibold">Weakest topics</h2>
+      {report.weakestTopics.length === 0 ? (
+        <p class="mt-2 text-sm">Keep practicing: we'll show your weakest topics after a few more exercises.</p>
+      ) : (
+        <ul class="mt-2 space-y-1">
+          {report.weakestTopics.map((t) => (
+            <li>
+              <a href={`/lessons/${t.lessonId}`} class="font-medium underline">{t.topic}</a>
+              <span> — {Math.round(t.passRate * 100)}% first-try pass rate ({t.attemptedExercises} exercises)</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section aria-labelledby="milestones-heading" class="mt-8">
+    <h2 id="milestones-heading" class="text-xl font-semibold">Pulse milestones shipped</h2>
+    <p class="mt-1 font-medium">{shipped} of 6 milestones shipped</p>
+    <ul class="mt-2 space-y-1">
+      {MILESTONES.map((m) => {
+        const status = milestoneStatuses[m.id];
+        const label = m.optional && status !== 'verified' ? 'Optional' : (status ?? 'not submitted');
+        return (
+          <li>
+            <a href={`/milestones/${m.id}`} class="font-medium underline">{m.title}</a>{' '}
+            <span class="opacity-80">— {label}</span>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="mt-2 text-sm">Completed lessons: {map.orderedLessons.filter((l) => deriveLesson(l, completedIds).status === 'completed').length}</p>
+  </section>
+</BaseLayout>

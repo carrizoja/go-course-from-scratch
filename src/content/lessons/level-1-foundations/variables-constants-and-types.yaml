@@ -1,0 +1,32 @@
+id: level-1-foundations/variables-constants-and-types
+title: Variables, constants and basic types
+description: Declare variables, use constants, and meet Go's basic types.
+order: 2
+topics:
+- variables
+- types
+blocks:
+- id: t1
+  type: text
+  body: "Use `var` to declare a variable with an explicit type, or `:=` to infer the\
+    \ type from the value. Constants are declared with `const` and cannot change.\
+    \ Go is statically typed: a variable keeps its type for its whole life, and unused\
+    \ variables are a compile error.\n\n```go\npackage main\n\nimport \"fmt\"\n\n\
+    func main() {\n\tname := \"gopher\"\n\tconst year = 2026\n\tfmt.Println(name,\
+    \ year)\n}\n```\n\nTry removing the `fmt.Println` line: the compiler refuses to\
+    \ build because `name` and `year` are declared and not used. That strictness catches\
+    \ dead code early."
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: declare a variable `count` with the inferred type `int`.
+    ___'
+  blanks:
+  - - count := 0
+    - count:=0
+  explanation: The short declaration `:=` infers the type from the right-hand side.
+- id: x1
+  type: exercise
+  exerciseId: ex-fix-unused
+  title: Fix the compiler error
+  instructions: This program does not compile. Fix it so it compiles and prints the
+    greeting.

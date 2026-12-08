@@ -1,0 +1,9 @@
+id: ex-worker-pool-sum
+title: Sum with a worker pool
+mode: tests
+instructions: 'Implement PoolSum: distribute tasks over `workers` goroutines (clamp
+  to at least 1) and return the total. The hidden tests run under the race detector
+  in CI.'
+topics:
+- patterns
+- worker-pool

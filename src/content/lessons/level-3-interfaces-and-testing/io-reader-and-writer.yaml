@@ -1,0 +1,37 @@
+id: level-3-interfaces-and-testing/io-reader-and-writer
+title: io.Reader and io.Writer
+description: The io interfaces that connect every byte-stream in Go.
+order: 3
+topics:
+- io
+- streams
+blocks:
+- id: t1
+  type: text
+  body: 'io.Reader produces bytes (`Read(p []byte) (n int, err error)`); io.Writer
+    consumes them. Files, network connections, buffers and test doubles all expose
+    these interfaces, so helpers like io.Copy move bytes between any pair.
+
+
+    ```go
+
+    n, err := io.Copy(os.Stdout, resp.Body)
+
+    ```
+
+
+    Read returns io.EOF when the stream ends. Writers return the number of bytes written;
+    short writes must be treated as errors by callers using io.WriteString and friends.'
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: copy everything from r into buf. ___'
+  blanks:
+  - - io.Copy(buf, r)
+  explanation: io.Copy(dst, src) streams bytes until EOF or error.
+- id: x1
+  type: exercise
+  exerciseId: ex-count-reader
+  title: Count bytes from a Reader
+  instructions: Implement CountBytes so it reads all of r and returns how many bytes
+    it contained. Return the count read even if reading ends with an error other than
+    EOF.

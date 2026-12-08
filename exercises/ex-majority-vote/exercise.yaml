@@ -1,0 +1,8 @@
+id: ex-majority-vote
+title: Find a strict majority
+mode: tests
+instructions: 'Implement Majority: return the value appearing more than half the time,
+  or "" if there is no strict majority (including empty input).'
+topics:
+- consensus
+- quorum

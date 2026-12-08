@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KitCopy from '../components/KitCopy';
+import { getRepository } from '../lib/server.js';
+
+export const prerender = false;
+
+const user = Astro.locals.user!;
+const repo = getRepository(Astro);
+const v10 = await repo.getMilestone(user.id, 'pulse-v1.0');
+const unlocked = v10?.status === 'verified';
+const repoUrl = v10?.repoUrl ?? '';
+
+const readmeChecklist = [
+  'Overview: what Pulse is and why you built it',
+  'Architecture diagram: boxes for checker, store, API and scheduler with arrows',
+  'How to run: prerequisites, config, `go run ./cmd/pulse` and docker commands',
+  'Design decisions: why interfaces, why a worker pool, what you would change next',
+  'Benchmarks: check throughput and `go test -bench` results',
+];
+
+const linkedinPost = `I just finished Pulse${repoUrl ? ` (${repoUrl})` : ''} — a self-hosted uptime monitor I built while learning Go, from a CLI checker to a containerized service with a REST API, Postgres history, metrics and alerts.
+
+Along the way I practiced goroutines and channels, context cancellation, table-driven tests with the race detector, and graceful shutdown. Feedback welcome!`;
+
+const summary = `Pulse is a self-hosted uptime monitor written in Go${repoUrl ? ` — ${repoUrl}` : ''}. It checks HTTP, TCP and DNS targets concurrently with a bounded worker pool, stores history in Postgres, exposes a REST API and metrics, and ships as a multi-stage Docker image with GitHub Actions CI.`;
+---
+
+<BaseLayout title="Portfolio kit">
+  <h1 class="text-3xl font-bold">Portfolio kit</h1>
+
+  {!unlocked ? (
+    <div class="mt-4 rounded bg-slate-100 p-4 dark:bg-slate-900">
+      <p>
+        The portfolio kit unlocks after milestone <strong>v1.0</strong> is verified. Finish Production Go,
+        tag your Pulse repository <code class="font-mono">v1.0.0</code>, and submit it here:
+      </p>
+      <p class="mt-2">
+        <a href="/milestones/pulse-v1.0" class="font-semibold underline">Go to the v1.0 milestone</a>
+      </p>
+    </div>
+  ) : (
+    <div class="mt-4 space-y-8">
+      <p class="rounded bg-green-100 px-3 py-2 text-green-900 dark:bg-green-950 dark:text-green-200">
+        v1.0 verified{repoUrl && <> for <a href={repoUrl} class="underline">{repoUrl}</a></>}. Your kit is below.
+      </p>
+
+      <section aria-labelledby="kit-readme">
+        <h2 id="kit-readme" class="text-xl font-semibold">README checklist</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          {readmeChecklist.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="mt-2"><KitCopy client:load label="README checklist" text={readmeChecklist.map((i) => `- [ ] ${i}`).join('\n')} /></div>
+      </section>
+
+      <section aria-labelledby="kit-linkedin">
+        <h2 id="kit-linkedin" class="text-xl font-semibold">LinkedIn post</h2>
+        <pre class="mt-2 overflow-x-auto whitespace-pre-wrap rounded bg-slate-100 p-3 dark:bg-slate-900">{linkedinPost}</pre>
+        <div class="mt-2"><KitCopy client:load label="LinkedIn post" text={linkedinPost} /></div>
+      </section>
+
+      <section aria-labelledby="kit-summary">
+        <h2 id="kit-summary" class="text-xl font-semibold">Project summary (portfolio / CV)</h2>
+        <pre class="mt-2 overflow-x-auto whitespace-pre-wrap rounded bg-slate-100 p-3 dark:bg-slate-900">{summary}</pre>
+        <div class="mt-2"><KitCopy client:load label="project summary" text={summary} /></div>
+      </section>
+    </div>
+  )}
+</BaseLayout>

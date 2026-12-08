@@ -1,0 +1,43 @@
+id: level-4-concurrency/goroutines
+title: Goroutines
+description: Lightweight threads managed by the Go runtime.
+order: 1
+topics:
+- goroutines
+- concurrency
+blocks:
+- id: t1
+  type: text
+  body: 'Prefix a call with `go` to run it in its own goroutine: `go check(url)`.
+    Goroutines are multiplexed onto OS threads by the runtime, so thousands can exist
+    at once. The main function returning ends the program, goroutines included.
+
+
+    ```go
+
+    go check(url) // runs concurrently
+
+    check(other)  // runs here
+
+    ```
+
+
+    A goroutine is not a detached guarantee: use channels or a WaitGroup to know when
+    concurrent work finished before you read its results.'
+- id: q1
+  type: mcq
+  prompt: What happens when main returns while goroutines still run?
+  options:
+  - The program exits immediately
+  - Go waits for all goroutines
+  - It panics
+  correctIndex: 0
+  explanation: Returning from main ends the process; synchronize explicitly with channels
+    or WaitGroups.
+- id: x1
+  type: exercise
+  exerciseId: ex-parallel-sum
+  title: Sum with goroutines and a WaitGroup
+  instructions: 'Implement ParallelSum: spawn one goroutine per element that adds
+    into a shared variable guarded by a mutex... simpler: use a channel. Return the
+    total.'

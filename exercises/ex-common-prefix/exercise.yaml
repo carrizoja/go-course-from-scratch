@@ -1,0 +1,8 @@
+id: ex-common-prefix
+title: Measure the common log prefix
+mode: tests
+instructions: 'Implement CommonPrefix: the number of leading equal entries between
+  a and b. Different first entries give 0; equal logs give their length.'
+topics:
+- raft
+- replication

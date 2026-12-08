@@ -1,0 +1,8 @@
+id: ex-employee-introduce
+title: Implement an embedded method
+mode: tests
+instructions: Implement Employee.Introduce so it returns "Name (#ID)", e.g. "Ana (#7)".
+  Person and Employee types are given.
+topics:
+- embedding
+- composition

@@ -1,0 +1,31 @@
+id: level-3-interfaces-and-testing/generics
+title: Generics
+description: Type parameters for algorithms that work across types safely.
+order: 4
+topics:
+- generics
+blocks:
+- id: t1
+  type: text
+  body: "Type parameters let one function serve many types without giving up type\
+    \ safety: `func Max[T int | float64](xs []T) T`. Constraints name the operations\
+    \ a type must support; plain `any` means no guarantees.\n\n```go\nfunc Max[T int\
+    \ | float64](xs []T) T {\n\tvar m T\n\tfor _, x := range xs { if x > m { m = x\
+    \ } }\n\treturn m\n}\n```\n\nPrefer concrete types when there is one natural type;\
+    \ reach for generics when the same algorithm repeats (maps, slices, optional values).\
+    \ Standard library containers in slices/maps packages use generics heavily."
+- id: q1
+  type: mcq
+  prompt: In Max[T int | float64], what is T?
+  options:
+  - a type parameter constrained to int or float64
+  - a global variable
+  - a package name
+  correctIndex: 0
+  explanation: T is a type parameter; the constraint limits which types Max accepts.
+- id: x1
+  type: exercise
+  exerciseId: ex-max-generic
+  title: Implement generic Max
+  instructions: Implement Max so it returns the largest element, or the zero value
+    for an empty slice. It must work for both int64 and float64 slices.

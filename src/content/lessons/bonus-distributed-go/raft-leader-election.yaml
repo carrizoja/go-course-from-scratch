@@ -1,0 +1,40 @@
+id: bonus-distributed-go/raft-leader-election
+title: Raft leader election (bonus)
+description: Terms, votes, and heartbeats that keep one leader.
+order: 2
+topics:
+- raft
+- election
+blocks:
+- id: t1
+  type: text
+  body: 'Raft servers have terms (monotonically increasing epochs) and roles: follower,
+    candidate, leader. A candidate increments its term, votes for itself, and asks
+    peers for votes; a majority wins. Leaders send periodic AppendEntries heartbeats
+    that reset followers'' election timers.
+
+
+    ```go
+
+    Follower --timeout--> Candidate --majority votes--> Leader
+
+    Leader --heartbeats--> Followers
+
+    ```
+
+
+    Only one leader per term can win, because votes in a term go to one candidate
+    per server and majorities intersect. Split votes are possible; randomized election
+    timeouts make them rare.'
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: a candidate needs ___ of the votes to become leader.'
+  blanks:
+  - - a majority
+  explanation: Winning requires a majority of votes in the current term.
+- id: x1
+  type: exercise
+  exerciseId: ex-election-quorum
+  title: Winner by quorum
+  instructions: 'Implement ElectionWinner: count votes in order; the first candidate
+    reaching quorum wins. Return "" if nobody reaches quorum.'

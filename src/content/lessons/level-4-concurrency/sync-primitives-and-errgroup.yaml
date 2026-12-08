@@ -1,0 +1,47 @@
+id: level-4-concurrency/sync-primitives-and-errgroup
+title: sync primitives and errgroup
+description: Mutexes, WaitGroups, Once — and errgroup for goroutine errors.
+order: 5
+topics:
+- sync
+- errgroup
+blocks:
+- id: t1
+  type: text
+  body: 'sync.Mutex guards shared state; RWMutex allows concurrent readers. sync.WaitGroup
+    waits for goroutines. golang.org/x/sync/errgroup runs goroutines and collects
+    the first error, cancelling the rest via context when configured.
+
+
+    ```go
+
+    var mu sync.Mutex
+
+    mu.Lock()
+
+    count++
+
+    mu.Unlock()
+
+    ```
+
+
+    Copying a struct that contains a mutex copies the lock — vet warns about it. Prefer
+    channels when goroutines own the data; reach for mutexes when brief critical sections
+    are clearer.'
+- id: q1
+  type: mcq
+  prompt: What does errgroup.Group.Wait return?
+  options:
+  - The first error from any goroutine, if any
+  - always nil
+  - a slice of all errors
+  correctIndex: 0
+  explanation: errgroup records the first error and Wait returns it after all goroutines
+    finish.
+- id: x1
+  type: exercise
+  exerciseId: ex-safe-counter
+  title: Implement a mutex-guarded counter
+  instructions: The Counter type is given with a mutex field. Implement Add (thread-safe
+    increment by n) and Value (thread-safe read).

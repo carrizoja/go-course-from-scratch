@@ -1,0 +1,7 @@
+id: ex-increment
+title: Implement increment through a pointer
+mode: tests
+instructions: Implement Increment so the pointed-to value grows by step. p is never
+  nil in the tests.
+topics:
+- pointers

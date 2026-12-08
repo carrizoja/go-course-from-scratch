@@ -1,0 +1,9 @@
+id: ex-first-value
+title: Return the first value from either channel
+mode: tests
+instructions: 'Implement FirstValue: return whichever of a or b delivers first. The
+  tests preload exactly one channel, and both may be ready — then either answer is
+  accepted by returning promptly with one of them.'
+topics:
+- select
+- timeouts

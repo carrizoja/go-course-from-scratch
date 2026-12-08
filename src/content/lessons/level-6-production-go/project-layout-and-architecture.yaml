@@ -1,0 +1,32 @@
+id: level-6-production-go/project-layout-and-architecture
+title: Project layout and architecture
+description: Lay out a service so packages stay small and testable.
+order: 1
+topics:
+- architecture
+- layout
+blocks:
+- id: t1
+  type: text
+  body: "A common layout: cmd/<binary>/main.go is the only main package; internal/\
+    \ holds packages importable only within the module; pkg/ is for genuinely public\
+    \ libraries. Push logic down into services with interfaces at the edges; keep\
+    \ main thin: wire dependencies, handle signals, exit.\n\n```go\nmyservice/\n \
+    \ cmd/pulse/main.go\n  internal/checker/\n  internal/api/\n  internal/store/\n\
+    ```\n\nAvoid deep nesting and god packages. If a package name needs the word \"\
+    util\", it probably needs splitting by the thing it operates on."
+- id: q1
+  type: mcq
+  prompt: Where does the single main package usually live?
+  options:
+  - cmd/<binary>/
+  - pkg/main/
+  - internal/main/
+  correctIndex: 0
+  explanation: cmd/<name>/main.go keeps entry points thin and discoverable.
+- id: x1
+  type: exercise
+  exerciseId: ex-validate-config
+  title: Validate application config
+  instructions: 'The Config type is given. Implement Validate: Addr must be non-empty
+    and Port must be in 1..65535. Return a descriptive error otherwise.'

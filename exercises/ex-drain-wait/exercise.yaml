@@ -1,0 +1,9 @@
+id: ex-drain-wait
+title: Wait for drain or completion
+mode: tests
+instructions: 'Implement WaitDrain: if done is already closed return "drained" immediately;
+  otherwise return "waiting". (A real service blocks in select; here we observe the
+  closed channel deterministically.)'
+topics:
+- shutdown
+- signals

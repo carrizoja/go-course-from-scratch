@@ -1,0 +1,9 @@
+id: ex-count-reader
+title: Count bytes from a Reader
+mode: tests
+instructions: Implement CountBytes so it reads all of r and returns how many bytes
+  it contained. Return the count read even if reading ends with an error other than
+  EOF.
+topics:
+- io
+- streams

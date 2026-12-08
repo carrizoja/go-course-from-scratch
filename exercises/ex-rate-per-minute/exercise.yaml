@@ -1,0 +1,8 @@
+id: ex-rate-per-minute
+title: Compute a per-minute rate
+mode: tests
+instructions: 'Implement RatePerMinute: total events over `minutes` minutes. If minutes
+  <= 0 return 0.'
+topics:
+- observability
+- metrics

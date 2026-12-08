@@ -1,0 +1,9 @@
+id: ex-fix-unused
+title: Fix the compiler error
+mode: output
+instructions: This program does not compile. Fix it so it compiles and prints the
+  greeting.
+topics:
+- variables
+- types
+fixError: true

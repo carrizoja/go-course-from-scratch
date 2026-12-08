@@ -1,0 +1,8 @@
+id: ex-parse-port
+title: Parse the PORT environment value
+mode: tests
+instructions: 'Implement ParsePort: "" means 8080; a numeric string in 1..65535 returns
+  that port; anything else returns an error.'
+topics:
+- configuration
+- logging

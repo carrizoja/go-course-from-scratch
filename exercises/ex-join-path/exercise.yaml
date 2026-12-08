@@ -1,0 +1,8 @@
+id: ex-join-path
+title: Join URL path segments
+mode: tests
+instructions: 'Implement JoinPath: trim leading/trailing slashes from each part, drop
+  empties, and join the rest with ''/''. JoinPath() is "".'
+topics:
+- packages
+- modules

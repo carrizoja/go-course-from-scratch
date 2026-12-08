@@ -1,0 +1,40 @@
+id: level-5-web-and-data/testing-http-handlers
+title: Testing HTTP handlers
+description: httptest recorders and servers make handlers testable without ports.
+order: 4
+topics:
+- testing
+- httptest
+blocks:
+- id: t1
+  type: text
+  body: 'httptest.NewRecorder captures a handler''s response in memory; httptest.NewServer
+    runs a real loopback server for client tests. Both let you assert status, headers
+    and body with the same code you ship.
+
+
+    ```go
+
+    rec := httptest.NewRecorder()
+
+    req := httptest.NewRequest("GET", "/greet?name=Ana", nil)
+
+    Handler(rec, req)
+
+    ```
+
+
+    Prefer recorder tests for handlers (fast, no sockets) and server tests when the
+    client code itself is under test. Table-drive the expectations, as always.'
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: build a request for the recorder test. ___'
+  blanks:
+  - - httptest.NewRequest(http.MethodGet, "/health", nil)
+  explanation: NewRequest builds an *http.Request without any network.
+- id: x1
+  type: exercise
+  exerciseId: ex-greet-handler
+  title: Greet by query parameter
+  instructions: 'Implement GreetHandler: respond 200 with `hello, <name>` where name
+    comes from the ?name= query parameter, defaulting to "world".'

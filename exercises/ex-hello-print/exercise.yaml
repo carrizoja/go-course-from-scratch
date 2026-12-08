@@ -1,0 +1,7 @@
+id: ex-hello-print
+title: Print the greeting
+mode: output
+instructions: Change the program so it prints exactly `hello, gopher`.
+topics:
+- toolchain
+- programs

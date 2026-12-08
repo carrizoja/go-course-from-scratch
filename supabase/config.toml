@@ -1,0 +1,23 @@
+project_id = "go-course-from-scratch"
+
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[auth]
+site_url = "http://localhost:4321"
+additional_redirect_urls = ["http://localhost:4321/**"]
+enable_signup = true
+
+[auth.external.github]
+enabled = true
+client_id = "env(GITHUB_OAUTH_CLIENT_ID)"
+secret = "env(GITHUB_OAUTH_CLIENT_SECRET)"
+skip_nonce_check = true

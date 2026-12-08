@@ -1,0 +1,8 @@
+id: ex-safe-divide
+title: Divide safely with recover
+mode: tests
+instructions: 'Implement SafeDivide: it returns (a/b, true) normally, and (0, false)
+  when b is zero, without panicking.'
+topics:
+- defer
+- panic

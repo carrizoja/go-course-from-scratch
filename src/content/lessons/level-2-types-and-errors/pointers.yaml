@@ -1,0 +1,41 @@
+id: level-2-types-and-errors/pointers
+title: Pointers
+description: Addresses, dereferencing, and when pointers pay off.
+order: 2
+topics:
+- pointers
+blocks:
+- id: t1
+  type: text
+  body: 'A pointer holds the address of a value. `&x` takes the address of x, and
+    `*p` reads or writes the value p points to. Pointers let functions modify their
+    arguments and avoid copying large structs.
+
+
+    ```go
+
+    n := 41
+
+    p := &n
+
+    *p++ // n is now 42
+
+    ```
+
+
+    Methods with pointer receivers modify the original; value receivers work on a
+    copy. Go also takes addresses automatically when calling pointer methods on addressable
+    values.'
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: increment the int that p points to. ___'
+  blanks:
+  - - '*p++'
+    - (*p)++
+  explanation: 'Dereference with *p, then increment: *p++.'
+- id: x1
+  type: exercise
+  exerciseId: ex-increment
+  title: Implement increment through a pointer
+  instructions: Implement Increment so the pointed-to value grows by step. p is never
+    nil in the tests.

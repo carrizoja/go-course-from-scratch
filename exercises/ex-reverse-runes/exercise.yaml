@@ -1,0 +1,8 @@
+id: ex-reverse-runes
+title: Reverse a string by runes
+mode: tests
+instructions: Implement Reverse so it returns the string reversed by runes, not bytes.
+  "héllo" becomes "olléh".
+topics:
+- strings
+- runes

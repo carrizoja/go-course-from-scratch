@@ -1,0 +1,8 @@
+id: ex-clamp
+title: Implement Clamp
+mode: tests
+instructions: Implement Clamp so values below min return min, above max return max,
+  and in-range values pass through.
+topics:
+- testing
+- table-driven

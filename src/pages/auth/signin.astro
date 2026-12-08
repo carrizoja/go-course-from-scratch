@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { isSupabaseConfigured, isMockAuth } from '../../lib/supabase.js';
+
+export const prerender = false;
+
+const cancelled = Astro.url.searchParams.get('error') !== null || Astro.url.searchParams.get('cancelled') !== null;
+const next = Astro.url.searchParams.get('next') ?? '/dashboard';
+const hasSupabase = isSupabaseConfigured();
+const mock = !hasSupabase && isMockAuth();
+---
+
+<BaseLayout title="Sign in">
+  <h1 class="text-3xl font-bold">Sign in to Go from Scratch to Pro</h1>
+  {cancelled && (
+    <p class="mt-3 rounded bg-amber-100 px-3 py-2 text-amber-900 dark:bg-amber-950 dark:text-amber-200" role="status">
+      Sign-in was cancelled. You can try again anytime.
+    </p>
+  )}
+
+  {hasSupabase ? (
+    <div class="mt-4">
+      <button
+        id="github-signin"
+        type="button"
+        data-supabase-url={import.meta.env.SUPABASE_URL ?? process.env.SUPABASE_URL}
+        data-supabase-key={import.meta.env.SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY}
+        class="rounded bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900"
+      >
+        Sign in with GitHub
+      </button>
+      <script is:inline define:vars={{ next }}>
+        document.getElementById('github-signin')?.addEventListener('click', async () => {
+          const { createClient } = await import('@supabase/supabase-js');
+          const host = document.getElementById('github-signin');
+          const url = host?.dataset.supabaseUrl;
+          const key = host?.dataset.supabaseKey;
+          if (!url || !key) return;
+          const supabase = createClient(url, key);
+          await supabase.auth.signInWithOAuth({
+            provider: 'github',
+            options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
+          });
+        });
+      </script>
+    </div>
+  ) : mock ? (
+    <form method="POST" action="/auth/mock" class="mt-4">
+      <input type="hidden" name="next" value={next} />
+      <label class="block text-sm font-medium">
+        Demo user id (local dev only)
+        <input name="userId" value="demo-user" class="mt-1 block rounded border border-slate-400 bg-transparent px-2 py-1.5" />
+      </label>
+      <button type="submit" class="mt-3 rounded bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-slate-700">
+        Sign in with GitHub (mock)
+      </button>
+      <p class="mt-2 text-sm opacity-70">DEV_MOCK_AUTH is on: no Supabase project configured, local mock session only.</p>
+    </form>
+  ) : (
+    <p class="mt-4 rounded bg-red-100 px-3 py-2 text-red-900 dark:bg-red-950 dark:text-red-200">
+      Sign-in is not configured yet. Set SUPABASE_URL and SUPABASE_ANON_KEY (see README) to enable GitHub sign-in.
+    </p>
+  )}
+</BaseLayout>

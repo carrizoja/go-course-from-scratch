@@ -1,0 +1,8 @@
+id: ex-respect-context
+title: Respect a cancelled context
+mode: tests
+instructions: 'Implement Fetch: if ctx is already done, return "" without calling
+  fn. Otherwise call fn and return its result.'
+topics:
+- context
+- cancellation

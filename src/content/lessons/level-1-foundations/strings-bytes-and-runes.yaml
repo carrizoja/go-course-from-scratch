@@ -1,0 +1,41 @@
+id: level-1-foundations/strings-bytes-and-runes
+title: Strings, bytes and runes
+description: Strings are bytes; runes are characters.
+order: 6
+topics:
+- strings
+- runes
+blocks:
+- id: t1
+  type: text
+  body: 'A Go string is an immutable sequence of bytes, usually UTF-8 encoded text.
+    Indexing a string yields bytes, which garbles multi-byte characters. Convert to
+    []rune to iterate over Unicode code points, called runes.
+
+
+    ```go
+
+    s := "héllo"
+
+    fmt.Println(len(s))      // 6 bytes
+
+    fmt.Println(len([]rune(s))) // 5 runes
+
+    ```
+
+
+    Use `for range` over a string when you need runes in order: the loop variable
+    is the byte index of each rune, and the value is the rune itself.'
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: iterate over the runes of s. ___'
+  blanks:
+  - - for _, r := range s
+    - for _,r := range s
+  explanation: Ranging over a string decodes one rune at a time.
+- id: x1
+  type: exercise
+  exerciseId: ex-reverse-runes
+  title: Reverse a string by runes
+  instructions: Implement Reverse so it returns the string reversed by runes, not
+    bytes. "héllo" becomes "olléh".

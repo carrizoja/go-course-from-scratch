@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Mcq from '../../components/Mcq';
+import Blank from '../../components/Blank';
+import ExerciseEditor from '../../components/ExerciseEditor';
+import CourseStatus from '../../components/CourseStatus';
+import { getCourseMap } from '../../adapters/curriculumLoader.js';
+import { neighbors } from '../../domain/curriculum.js';
+import { loadExercise } from '../../adapters/exerciseLoader.js';
+import { splitTextBody, highlightGo } from '../../lib/highlight.js';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  const map = getCourseMap();
+  return map.orderedLessons.map((lesson) => ({ params: { id: lesson.id }, props: { lesson } }));
+}
+
+const { lesson } = Astro.props;
+const map = getCourseMap();
+const { prev, next } = neighbors(map, lesson.id);
+const level = map.levels.find((l) => l.id === lesson.id.split('/')[0]);
+---
+
+<BaseLayout title={lesson.title}>
+  <CourseStatus client:load />
+  <p class="text-sm opacity-70">{level?.title} · Lesson status: <span data-lesson-status={lesson.id}></span></p>
+  <h1 class="mt-1 text-3xl font-bold">{lesson.title}</h1>
+  <p class="mt-1 opacity-80">{lesson.description}</p>
+  <p class="mt-1 text-sm">Topics: {lesson.topics.join(', ')}</p>
+
+  <div class="mt-6 space-y-6">
+    {lesson.blocks.map((block) => {
+      if (block.type === 'text') {
+        return (
+          <div class="prose-body space-y-3">
+            {splitTextBody(block.body).map((seg) =>
+              seg.kind === 'code' ? (
+                <pre class="overflow-x-auto rounded bg-slate-900 p-4 font-mono text-sm text-slate-100" set:html={highlightGo(seg.text)} />
+              ) : (
+                <p>{seg.text}</p>
+              ),
+            )}
+          </div>
+        );
+      }
+      if (block.type === 'diagram') {
+        return (
+          <figure class="rounded border border-slate-300 p-4 dark:border-slate-700" aria-label={block.alt}>
+            <figcaption class="font-medium">{block.title}</figcaption>
+            <div role="img" aria-label={block.alt} class="mt-2 rounded bg-slate-100 p-3 font-mono text-sm dark:bg-slate-900">
+              {block.description}
+            </div>
+            <p class="sr-only">{block.alt}</p>
+          </figure>
+        );
+      }
+      if (block.type === 'mcq') {
+        return (
+          <Mcq
+            client:load
+            lessonId={lesson.id}
+            blockId={block.id}
+            prompt={block.prompt}
+            options={block.options}
+            correctIndex={block.correctIndex}
+            explanation={block.explanation}
+            signedIn={Astro.locals.user !== null}
+          />
+        );
+      }
+      if (block.type === 'blank') {
+        return (
+          <Blank
+            client:load
+            lessonId={lesson.id}
+            blockId={block.id}
+            prompt={block.prompt}
+            blanks={block.blanks}
+            explanation={block.explanation}
+            signedIn={Astro.locals.user !== null}
+          />
+        );
+      }
+      if (block.type === 'exercise') {
+        const ex = loadExercise(block.exerciseId);
+        return (
+          <ExerciseEditor
+            client:visible
+            exerciseId={block.exerciseId}
+            lessonId={lesson.id}
+            blockId={block.id}
+            title={block.title}
+            instructions={block.instructions}
+            starterCode={ex.starterCode}
+          />
+        );
+      }
+      return null;
+    })}
+  </div>
+
+  <nav aria-label="Lesson navigation" class="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+    {prev ? <a href={`/lessons/${prev.id}`} class="font-medium hover:underline">← Previous: {prev.title}</a> : null}
+    <a href="/" class="font-medium hover:underline">Course map</a>
+    {next ? (
+      <a href={`/lessons/${next.id}`} class="ml-auto font-medium hover:underline">Next: {next.title} →</a>
+    ) : null}
+  </nav>
+</BaseLayout>

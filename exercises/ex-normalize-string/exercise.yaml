@@ -1,0 +1,8 @@
+id: ex-normalize-string
+title: Normalize a string for comparison
+mode: tests
+instructions: 'Implement Normalize: trim surrounding whitespace and lowercase the
+  result. "  Go  " becomes "go".'
+topics:
+- ci
+- linting

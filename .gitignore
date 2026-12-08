@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+.DS_Store
+supabase/.branches
+# agent/tooling local dirs
+.agents/
+.atl/
+.claude/
+.dsh/
+.gemini/
+.opencode/
+.pi/
+.tmp-verify/
+.vercel/
+test-results/
+playwright-report/

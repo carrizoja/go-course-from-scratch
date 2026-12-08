@@ -1,0 +1,8 @@
+id: ex-decode-point
+title: Decode a JSON point
+mode: tests
+instructions: The Point type with json tags is given. Implement DecodePoint so valid
+  JSON like {"x":3,"y":4} returns Point{3,4}; invalid JSON returns an error.
+topics:
+- json
+- encoding

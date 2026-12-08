@@ -1,0 +1,32 @@
+id: level-6-production-go/profiling-and-benchmarks
+title: Profiling and benchmarks
+description: 'Measure before optimizing: Benchmark, pprof, and escape analysis.'
+order: 6
+topics:
+- profiling
+- benchmarks
+blocks:
+- id: t1
+  type: text
+  body: "Benchmarks (`func BenchmarkX(b *testing.B)`) measure throughput with b.N\
+    \ iterations and report ns/op and allocs. CPU profiles (pprof) show where time\
+    \ goes; heap profiles show allocations. Optimize only what profiles indict, then\
+    \ re-measure.\n\n```go\nfunc BenchmarkReverse(b *testing.B) {\n\tfor i := 0; i\
+    \ < b.N; i++ { _ = Reverse(\"hello\") }\n}\n```\n\nBenchmark with -benchmem to\
+    \ watch allocations. A faster function that allocates ten times more may lose\
+    \ in production under GC pressure."
+- id: q1
+  type: mcq
+  prompt: What does b.N control in a benchmark?
+  options:
+  - How many times the benchmark body runs
+  - The number of goroutines
+  - The CPU profile rate
+  correctIndex: 0
+  explanation: The testing framework grows b.N until the measurement is stable.
+- id: x1
+  type: exercise
+  exerciseId: ex-count-words
+  title: Count words in a string
+  instructions: 'Implement CountWords: words are maximal runs separated by whitespace.
+    "" is 0; " a  b c " is 3.'

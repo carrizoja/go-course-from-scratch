@@ -1,0 +1,45 @@
+id: level-5-web-and-data/database-sql-and-sql
+title: database/sql and SQL
+description: Parameterized queries with database/sql; never interpolate user input.
+order: 5
+topics:
+- database
+- sql
+blocks:
+- id: t1
+  type: text
+  body: 'database/sql is a pool of connections plus Query/QueryRow/Exec. Placeholders
+    ($1, ?) keep values out of the SQL text, which prevents SQL injection. Scan rows
+    into variables, check rows.Err(), and close rows.
+
+
+    ```go
+
+    row := db.QueryRow("SELECT name FROM users WHERE id = $1", id)
+
+    var name string
+
+    err := row.Scan(&name)
+
+    ```
+
+
+    Real Postgres work happens in your local environment and in Pulse; the in-browser
+    exercises focus on safe query construction so the habit forms before credentials
+    exist.'
+- id: q1
+  type: mcq
+  prompt: Why use placeholders instead of fmt.Sprintf to build SQL?
+  options:
+  - Placeholders prevent SQL injection
+  - They are shorter
+  - Sprintf cannot print numbers
+  correctIndex: 0
+  explanation: Parameterized queries keep user input out of the SQL text entirely.
+- id: x1
+  type: exercise
+  exerciseId: ex-build-user-query
+  title: Build a parameterized query
+  instructions: 'Implement BuildUserQuery: return SQL `SELECT id, name FROM users
+    WHERE id = $1` and args []any{id}. The id must travel as an argument, never inside
+    the string.'

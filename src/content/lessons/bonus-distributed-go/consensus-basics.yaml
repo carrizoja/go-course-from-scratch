@@ -1,0 +1,42 @@
+id: bonus-distributed-go/consensus-basics
+title: Consensus basics (bonus)
+description: Why clusters need agreement, and what majority quorums buy you.
+order: 1
+topics:
+- consensus
+- quorum
+blocks:
+- id: t1
+  type: text
+  body: 'Replicated systems must agree on one history even when nodes crash or messages
+    reorder. Majority quorums intersect: any two majorities share at least one node,
+    so two different decisions cannot both gather a majority. That single fact powers
+    Paxos and Raft.
+
+
+    ```go
+
+    3 nodes: majority = 2
+
+    5 nodes: majority = 3
+
+    ```
+
+
+    Consensus (safety) is separate from liveness: the protocol must never decide two
+    values, and must eventually decide one when a majority is alive and talking.'
+- id: q1
+  type: mcq
+  prompt: Why do majorities of a 5-node cluster always intersect?
+  options:
+  - Any two 3-node subsets of 5 share at least one node
+  - Nodes share disks
+  - DNS resolves the leader
+  correctIndex: 0
+  explanation: Two sets of 3 drawn from 5 elements must overlap in at least one element.
+- id: x1
+  type: exercise
+  exerciseId: ex-majority-vote
+  title: Find a strict majority
+  instructions: 'Implement Majority: return the value appearing more than half the
+    time, or "" if there is no strict majority (including empty input).'

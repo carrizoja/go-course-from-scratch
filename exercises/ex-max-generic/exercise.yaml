@@ -1,0 +1,7 @@
+id: ex-max-generic
+title: Implement generic Max
+mode: tests
+instructions: Implement Max so it returns the largest element, or the zero value for
+  an empty slice. It must work for both int64 and float64 slices.
+topics:
+- generics

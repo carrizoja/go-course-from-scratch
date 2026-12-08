@@ -1,0 +1,8 @@
+id: ex-sum-slice
+title: Sum a slice
+mode: tests
+instructions: Implement Sum so it returns the sum of all elements. An empty slice
+  sums to 0.
+topics:
+- slices
+- maps

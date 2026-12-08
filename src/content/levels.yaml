@@ -1,0 +1,25 @@
+- id: level-1-foundations
+  title: Foundations
+  description: 'Your first Go programs: toolchain, variables, control flow, functions,
+    slices, and strings.'
+- id: level-2-types-and-errors
+  title: Types and Errors
+  description: Structs, pointers, errors as values, defer/panic/recover, and packages
+    and modules.
+- id: level-3-interfaces-and-testing
+  title: Interfaces and Testing
+  description: Small interfaces, embedding, io, generics, and table-driven tests.
+- id: level-4-concurrency
+  title: Concurrency
+  description: Goroutines, channels, select, context, and the patterns that compose
+    them.
+- id: level-5-web-and-data
+  title: Web and Data
+  description: HTTP servers and clients, JSON, testing handlers, and database/sql.
+- id: level-6-production-go
+  title: Production Go
+  description: Project layout, graceful shutdown, Docker, CI, observability, and profiling.
+- id: bonus-distributed-go
+  title: Distributed Go
+  description: 'Optional bonus level: consensus and the Raft algorithm.'
+  optional: true

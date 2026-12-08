@@ -1,0 +1,8 @@
+id: ex-safe-counter
+title: Implement a mutex-guarded counter
+mode: tests
+instructions: The Counter type is given with a mutex field. Implement Add (thread-safe
+  increment by n) and Value (thread-safe read).
+topics:
+- sync
+- errgroup

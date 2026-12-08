@@ -1,0 +1,34 @@
+id: level-4-concurrency/select-and-timeouts
+title: select and timeouts
+description: Wait on several channels at once; add deadlines with time.After.
+order: 3
+topics:
+- select
+- timeouts
+blocks:
+- id: t1
+  type: text
+  body: "`select` picks the first ready case among several channel operations. Combined\
+    \ with `time.After(d)` it implements timeouts: whichever fires first wins. A `default`\
+    \ case makes the select non-blocking.\n\n```go\nselect {\ncase v := <-ch:\n\t\
+    fmt.Println(\"got\", v)\ncase <-time.After(time.Second):\n\tfmt.Println(\"timed\
+    \ out\")\n}\n```\n\nBeware `for { select { ... } }` loops without a blocking case:\
+    \ they spin the CPU. Receiving from a closed channel is always ready, which can\
+    \ starve other cases unless you nil out that channel."
+- id: q1
+  type: mcq
+  prompt: Which case fires when a timeout channel is used in select?
+  options:
+  - time.After returns a channel that receives after the duration
+  - select sleeps the goroutine
+  - default always runs
+  correctIndex: 0
+  explanation: time.After(d) delivers one value after d; select takes whichever case
+    is ready first.
+- id: x1
+  type: exercise
+  exerciseId: ex-first-value
+  title: Return the first value from either channel
+  instructions: 'Implement FirstValue: return whichever of a or b delivers first.
+    The tests preload exactly one channel, and both may be ready — then either answer
+    is accepted by returning promptly with one of them.'

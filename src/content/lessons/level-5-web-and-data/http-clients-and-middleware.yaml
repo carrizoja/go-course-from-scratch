@@ -1,0 +1,43 @@
+id: level-5-web-and-data/http-clients-and-middleware
+title: HTTP clients and middleware
+description: Call APIs politely; wrap handlers with composable middleware.
+order: 3
+topics:
+- http-client
+- middleware
+blocks:
+- id: t1
+  type: text
+  body: 'http.Client issues requests; set a Timeout — the zero client waits forever.
+    Middleware is a function HanderFunc->HandlerFunc that adds logging, auth, or recovery
+    around the core handler. Compose them explicitly at registration time.
+
+
+    ```go
+
+    client := &http.Client{Timeout: 5 * time.Second}
+
+    resp, err := client.Get(url)
+
+    ```
+
+
+    Middleware order matters: the outermost runs first on the way in and last on the
+    way out. Always close response bodies, and drain small bodies if you rely on keep-alive
+    reuse.'
+- id: q1
+  type: mcq
+  prompt: Why set Client.Timeout explicitly?
+  options:
+  - The zero value means no timeout, so calls can hang forever
+  - Timeouts are required by the compiler
+  - It enables HTTP/2
+  correctIndex: 0
+  explanation: http.Client{} has no timeout; a stuck server would block your goroutine
+    indefinitely.
+- id: x1
+  type: exercise
+  exerciseId: ex-check-url
+  title: Check a URL status with a client
+  instructions: 'Implement StatusOf: GET url with the given client, close the body,
+    and return the status code. On transport error return 0 and the error.'

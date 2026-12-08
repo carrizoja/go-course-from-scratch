@@ -1,0 +1,44 @@
+id: level-5-web-and-data/http-servers-and-routing
+title: HTTP servers and routing
+description: Serve HTTP with net/http and the ServeMux pattern.
+order: 1
+topics:
+- http
+- routing
+blocks:
+- id: t1
+  type: text
+  body: 'net/http serves requests with HandlerFunc values registered on a ServeMux.
+    Go 1.22+ patterns match methods and path segments: `"GET /checks/{id}"` extracts
+    id via r.PathValue. Write status, headers, then body.
+
+
+    ```go
+
+    mux := http.NewServeMux()
+
+    mux.HandleFunc("GET /health", health)
+
+    log.Fatal(http.ListenAndServe(":8080", mux))
+
+    ```
+
+
+    Handlers run in their own goroutines per request. Keep them stateless or guard
+    shared state. Always set Content-Type before writing the body when clients care
+    (JSON APIs do).'
+- id: q1
+  type: mcq
+  prompt: Which pattern matches GET requests to /checks/42 with an id segment?
+  options:
+  - '"GET /checks/{id}"'
+  - '"/checks/:id"'
+  - '"GET /checks/*"'
+  correctIndex: 0
+  explanation: Go 1.22 ServeMux patterns support method and {wildcard} segments.
+- id: x1
+  type: exercise
+  exerciseId: ex-health-handler
+  title: Write a JSON health handler
+  instructions: Implement HealthHandler so it responds 200 with body {"status":"ok"}
+    and Content-Type application/json. The hidden tests use httptest.

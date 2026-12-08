@@ -1,0 +1,39 @@
+id: level-4-concurrency/context
+title: context
+description: Deadlines and cancellation signals that travel with a call.
+order: 4
+topics:
+- context
+- cancellation
+blocks:
+- id: t1
+  type: text
+  body: 'context.Context carries deadlines and cancellation down a call tree. HTTP
+    handlers receive one per request; pass it to operations that can block. When the
+    context is done, its Done channel closes and well-behaved code stops work promptly.
+
+
+    ```go
+
+    ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+
+    defer cancel()
+
+    ```
+
+
+    Always call the cancel function returned by WithCancel/WithTimeout, even on success
+    paths, to free resources. Never store a context in a struct; pass it as the first
+    parameter.'
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: create a context cancelled after 2 seconds. ___'
+  blanks:
+  - - ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+  explanation: WithTimeout(parent, d) returns a child context and its cancel func.
+- id: x1
+  type: exercise
+  exerciseId: ex-respect-context
+  title: Respect a cancelled context
+  instructions: 'Implement Fetch: if ctx is already done, return "" without calling
+    fn. Otherwise call fn and return its result.'

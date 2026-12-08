@@ -1,0 +1,7 @@
+id: ex-rectangle-area
+title: Implement Rectangle.Area
+mode: tests
+instructions: Implement Area so it returns Width*Height. The Rectangle type is given.
+topics:
+- structs
+- methods

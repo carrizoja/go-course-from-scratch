@@ -1,0 +1,41 @@
+id: level-6-production-go/observability-with-metrics-and-traces
+title: Observability with metrics and traces
+description: 'Count, gauge, and trace: know what the service is doing.'
+order: 5
+topics:
+- observability
+- metrics
+blocks:
+- id: t1
+  type: text
+  body: 'Metrics are numbers over time: counters (requests total), gauges (in-flight),
+    histograms (latency). Expose /metrics in Prometheus format. Traces follow single
+    requests across services with spans and trace ids. Logs, metrics and traces answer
+    different questions; ship all three.
+
+
+    ```go
+
+    httpRequestsTotal.WithLabelValues("GET", "/health").Inc()
+
+    ```
+
+
+    Cardinality kills metrics systems: never put user ids or URLs with ids into label
+    values. Alert on symptoms users feel (error rate, latency) as well as causes (CPU,
+    restarts).'
+- id: q1
+  type: mcq
+  prompt: Which metric type only goes up?
+  options:
+  - Counter
+  - Gauge
+  - Histogram
+  correctIndex: 0
+  explanation: Counters monotonically increase; gauges can go up and down.
+- id: x1
+  type: exercise
+  exerciseId: ex-rate-per-minute
+  title: Compute a per-minute rate
+  instructions: 'Implement RatePerMinute: total events over `minutes` minutes. If
+    minutes <= 0 return 0.'

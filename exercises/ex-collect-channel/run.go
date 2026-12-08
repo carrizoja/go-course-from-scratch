@@ -1,0 +1,5 @@
+package main
+
+import "fmt"
+
+func main() { ch := make(chan int, 2); ch <- 7; ch <- 8; fmt.Println(Collect(ch, 2)) }

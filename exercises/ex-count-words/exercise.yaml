@@ -1,0 +1,8 @@
+id: ex-count-words
+title: Count words in a string
+mode: tests
+instructions: 'Implement CountWords: words are maximal runs separated by whitespace.
+  "" is 0; " a  b c " is 3.'
+topics:
+- profiling
+- benchmarks

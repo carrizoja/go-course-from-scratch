@@ -1,0 +1,32 @@
+id: level-3-interfaces-and-testing/table-driven-tests
+title: Table-driven tests
+description: 'One loop, many cases: the idiomatic Go test shape.'
+order: 5
+topics:
+- testing
+- table-driven
+blocks:
+- id: t1
+  type: text
+  body: "A table-driven test lists inputs and expected outputs in a slice of structs,\
+    \ then loops. Failures name the case, unrelated cases keep the test readable,\
+    \ and adding a case is adding one row. Use t.Run subtests when cases need isolation\
+    \ or parallelism.\n\n```go\ncases := []struct{ in, want int }{ {1, 2}, {2, 4}\
+    \ }\nfor _, c := range cases {\n\tif got := Double(c.in); got != c.want {\n\t\t\
+    t.Errorf(\"Double(%d) = %d, want %d\", c.in, got, c.want)\n\t}\n}\n```\n\nKeep\
+    \ each test focused on one function. Test the boundaries: empty input, zero, negatives,\
+    \ and the largest plausible value — that is where bugs hide."
+- id: q1
+  type: blank
+  prompt: 'Fill in the start of a subtest loop: run each case as a named subtest.
+    ___'
+  blanks:
+  - - t.Run(c.name, func(t *testing.T) {
+  explanation: t.Run creates a named subtest per case, so failures point at the exact
+    row.
+- id: x1
+  type: exercise
+  exerciseId: ex-clamp
+  title: Implement Clamp
+  instructions: Implement Clamp so values below min return min, above max return max,
+    and in-range values pass through.

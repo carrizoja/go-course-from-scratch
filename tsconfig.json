@@ -1,0 +1,17 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": [
+      "node"
+    ],
+    "moduleResolution": "bundler"
+  },
+  "include": [
+    "src",
+    "tests",
+    "scripts/**/*.ts",
+    "*.config.mjs",
+    ".astro/types.d.ts"
+  ]
+}

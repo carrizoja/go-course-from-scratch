@@ -1,0 +1,39 @@
+id: level-5-web-and-data/configuration-and-structured-logging
+title: Configuration and structured logging
+description: Env config, slog, and logs machines can read.
+order: 6
+topics:
+- configuration
+- logging
+blocks:
+- id: t1
+  type: text
+  body: 'Read configuration from the environment (12-factor style) and log with log/slog:
+    structured key=value or JSON output with levels you can filter in production.
+    Secrets come from the environment, never from the repo.
+
+
+    ```go
+
+    logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+
+    logger.Info("check done", "url", url, "status", code)
+
+    ```
+
+
+    Log context once, at the boundary. Repeated log-and-return at every layer turns
+    incidents into archaeology. Include correlation ids so one request can be followed
+    end to end.'
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: read the PORT variable from the environment. ___'
+  blanks:
+  - - os.Getenv("PORT")
+  explanation: os.Getenv returns "" when the variable is unset.
+- id: x1
+  type: exercise
+  exerciseId: ex-parse-port
+  title: Parse the PORT environment value
+  instructions: 'Implement ParsePort: "" means 8080; a numeric string in 1..65535
+    returns that port; anything else returns an error.'

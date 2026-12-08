@@ -1,0 +1,8 @@
+id: ex-check-url
+title: Check a URL status with a client
+mode: tests
+instructions: 'Implement StatusOf: GET url with the given client, close the body,
+  and return the status code. On transport error return 0 and the error.'
+topics:
+- http-client
+- middleware

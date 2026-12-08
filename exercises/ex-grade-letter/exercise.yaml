@@ -1,0 +1,8 @@
+id: ex-grade-letter
+title: Write the grade function
+mode: tests
+instructions: Implement Grade so scores of 90+ are "A", 80+ are "B", 70+ are "C",
+  60+ are "D", and anything else is "F".
+topics:
+- control-flow
+- conditionals

@@ -1,0 +1,38 @@
+id: level-4-concurrency/concurrency-patterns
+title: Concurrency patterns
+description: Worker pools, pipelines, and fan-out/fan-in.
+order: 6
+topics:
+- patterns
+- worker-pool
+blocks:
+- id: t1
+  type: text
+  body: "Worker pools bound concurrency: N workers drain a jobs channel and send results\
+    \ to another channel. Fan-out splits work across goroutines; fan-in merges their\
+    \ results. Pipelines chain stages where each stage is a goroutine transforming\
+    \ a stream.\n\n```go\njobs := make(chan int)\nresults := make(chan int)\nfor w\
+    \ := 0; w < 3; w++ {\n\tgo func() { for j := range jobs { results <- j * 2 } }()\n\
+    }\n```\n\nBound the workers when the work is expensive or rate-limited; unbounded\
+    \ goroutine-per-item can exhaust memory and file descriptors. Always close the\
+    \ jobs channel so workers can exit."
+- id: d1
+  type: diagram
+  title: Worker pool with fan-out and fan-in
+  alt: Diagram of one jobs channel feeding three worker goroutines whose results merge
+    into one results channel
+  description: Jobs channel --fan-out--> worker 1, worker 2, worker 3 --fan-in-->
+    results channel. The pool size caps how many goroutines process items at once.
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: start a worker goroutine. ___'
+  blanks:
+  - - go worker(jobs, results)
+  explanation: A plain function call prefixed with `go` runs in a new goroutine.
+- id: x1
+  type: exercise
+  exerciseId: ex-worker-pool-sum
+  title: Sum with a worker pool
+  instructions: 'Implement PoolSum: distribute tasks over `workers` goroutines (clamp
+    to at least 1) and return the total. The hidden tests run under the race detector
+    in CI.'

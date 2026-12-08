@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+export const prerender = true;
+---
+
+<BaseLayout title="Lesson not found">
+  <h1 class="text-3xl font-bold">Lesson not found</h1>
+  <p class="mt-2">That lesson does not exist (it may have moved). Head back to the course map to pick up the trail.</p>
+  <p class="mt-4"><a href="/" class="font-medium underline">Back to the course map</a></p>
+</BaseLayout>

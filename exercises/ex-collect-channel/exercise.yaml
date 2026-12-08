@@ -1,0 +1,7 @@
+id: ex-collect-channel
+title: Collect n values from a channel
+mode: tests
+instructions: Implement Collect so it reads exactly n values from ch (in arrival order)
+  and returns them as a slice. n may be 0.
+topics:
+- channels

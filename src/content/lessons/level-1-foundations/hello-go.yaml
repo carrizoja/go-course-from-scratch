@@ -1,0 +1,30 @@
+id: level-1-foundations/hello-go
+title: Hello Go and the toolchain
+description: Run your first Go program and learn the go command.
+order: 1
+topics:
+- toolchain
+- programs
+blocks:
+- id: t1
+  type: text
+  body: "Every Go program starts with a `main` package and a `main` function. The\
+    \ `go` tool compiles and runs it: `go run main.go` builds and executes in one\
+    \ step, while `go build` produces a binary you can ship.\n\n```go\npackage main\n\
+    \nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"hello, gopher\")\n}\n```\n\n\
+    Run that snippet with `go run`. Notice there are no semicolons at the end of lines:\
+    \ Go inserts them automatically, and `gofmt` keeps your formatting canonical."
+- id: q1
+  type: mcq
+  prompt: Which command compiles and immediately runs a Go program?
+  options:
+  - go run main.go
+  - go execute main.go
+  - go start main.go
+  correctIndex: 0
+  explanation: '`go run` builds the program and runs the resulting binary in one step.'
+- id: x1
+  type: exercise
+  exerciseId: ex-hello-print
+  title: Print the greeting
+  instructions: Change the program so it prints exactly `hello, gopher`.

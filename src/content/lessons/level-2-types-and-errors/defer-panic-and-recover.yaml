@@ -1,0 +1,30 @@
+id: level-2-types-and-errors/defer-panic-and-recover
+title: defer, panic and recover
+description: Cleanup with defer; reserve panic for programmer bugs.
+order: 4
+topics:
+- defer
+- panic
+blocks:
+- id: t1
+  type: text
+  body: "`defer` schedules a call to run when the surrounding function returns, which\
+    \ is ideal for closing files and unlocking mutexes. `panic` unwinds the stack;\
+    \ `recover` in a deferred function stops the panic and returns its value.\n\n\
+    ```go\nfunc safeDivide(a, b int) (result int, ok bool) {\n\tdefer func() {\n\t\
+    \tif recover() != nil { result, ok = 0, false }\n\t}()\n\treturn a / b, true\n\
+    }\n```\n\nPanics are for violated invariants (index out of range, nil dereference),\
+    \ not for routine failures. Libraries should return errors; main may convert a\
+    \ panic back into a clean failure mode."
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: schedule f() to run when the function returns. ___'
+  blanks:
+  - - defer f()
+  explanation: '`defer f()` runs f at return time, after the return values are set.'
+- id: x1
+  type: exercise
+  exerciseId: ex-safe-divide
+  title: Divide safely with recover
+  instructions: 'Implement SafeDivide: it returns (a/b, true) normally, and (0, false)
+    when b is zero, without panicking.'

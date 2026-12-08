@@ -1,0 +1,30 @@
+id: level-6-production-go/ci-with-github-actions-and-linting
+title: CI with GitHub Actions and linting
+description: Run vet, tests with -race, and golangci-lint on every push.
+order: 4
+topics:
+- ci
+- linting
+blocks:
+- id: t1
+  type: text
+  body: "CI should run `go vet`, `go test -race ./...`, and a linter (golangci-lint\
+    \ bundles staticcheck, errcheck and more) on every push and pull request. Cache\
+    \ modules, pin action versions, and fail the build on lint findings.\n\n```go\n\
+    steps:\n  - uses: actions/setup-go@v5\n  - run: go vet ./...\n  - run: go test\
+    \ -race ./...\n```\n\nFast feedback wins: unit tests in seconds, race detector\
+    \ on the unit suite, slower integration jobs only when unit signals pass. A red\
+    \ main branch trains everyone to ignore red builds."
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: the CI command that also runs the race detector. ___'
+  blanks:
+  - - go test -race ./...
+  explanation: go test -race ./... instruments the build with the ThreadSanitizer-based
+    race detector.
+- id: x1
+  type: exercise
+  exerciseId: ex-normalize-string
+  title: Normalize a string for comparison
+  instructions: 'Implement Normalize: trim surrounding whitespace and lowercase the
+    result. "  Go  " becomes "go".'

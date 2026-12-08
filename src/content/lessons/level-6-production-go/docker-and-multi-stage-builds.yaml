@@ -1,0 +1,58 @@
+id: level-6-production-go/docker-and-multi-stage-builds
+title: Docker and multi-stage builds
+description: 'Tiny images: build in one stage, ship the binary in another.'
+order: 3
+topics:
+- docker
+- containers
+blocks:
+- id: t1
+  type: text
+  body: 'A multi-stage Dockerfile compiles in a full Go image, then copies the static
+    binary into a scratch/distroless final image running as a non-root user. Build
+    caching comes from copying go.mod/go.sum first and downloading modules before
+    sources.
+
+
+    ```go
+
+    FROM golang:1.23 AS build
+
+    WORKDIR /src
+
+    COPY go.mod go.sum ./
+
+    RUN go mod download
+
+    COPY . .
+
+    RUN CGO_ENABLED=0 go build -o /pulse ./cmd/pulse
+
+
+    FROM scratch
+
+    COPY --from=build /pulse /pulse
+
+    ENTRYPOINT ["/pulse"]
+
+    ```
+
+
+    Pin base images by version for reproducibility. The final image has no shell:
+    debug with a separate image if needed, not by shipping one to production.'
+- id: q1
+  type: mcq
+  prompt: Why copy go.mod/go.sum and download modules before the sources?
+  options:
+  - 'Layer caching: dependency layers rebuild only when go.mod changes'
+  - It makes the binary smaller
+  - Docker requires it
+  correctIndex: 0
+  explanation: Docker caches each layer; unchanged go.mod keeps the download layer
+    cached.
+- id: x1
+  type: exercise
+  exerciseId: ex-build-info
+  title: Report build info from linker variables
+  instructions: Version and Commit are package variables (set at link time with -ldflags).
+    Implement BuildInfo returning "version=<v> commit=<c>".

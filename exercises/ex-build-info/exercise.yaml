@@ -1,0 +1,8 @@
+id: ex-build-info
+title: Report build info from linker variables
+mode: tests
+instructions: Version and Commit are package variables (set at link time with -ldflags).
+  Implement BuildInfo returning "version=<v> commit=<c>".
+topics:
+- docker
+- containers

@@ -1,0 +1,42 @@
+id: level-6-production-go/graceful-shutdown
+title: Graceful shutdown
+description: Finish in-flight work on SIGTERM instead of dropping requests.
+order: 2
+topics:
+- shutdown
+- signals
+blocks:
+- id: t1
+  type: text
+  body: 'http.Server.Shutdown drains in-flight requests with a context deadline. Listen
+    for os.Interrupt/SIGTERM in a goroutine, cancel a root context, and let servers
+    finish current work before exiting. Kubernetes gives pods SIGTERM then SIGKILL
+    after a grace period.
+
+
+    ```go
+
+    srv := &http.Server{Addr: ":8080", Handler: mux}
+
+    ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+
+    defer stop()
+
+    ```
+
+
+    Shutdown needs a deadline: Shutdown(ctx) returns when drained or when ctx expires.
+    Cleanup order is reverse registration: stop accepting, drain, close stores, exit.'
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: stop the server gracefully with a context. ___'
+  blanks:
+  - - srv.Shutdown(ctx)
+  explanation: Shutdown waits for in-flight handlers until ctx is done.
+- id: x1
+  type: exercise
+  exerciseId: ex-drain-wait
+  title: Wait for drain or completion
+  instructions: 'Implement WaitDrain: if done is already closed return "drained" immediately;
+    otherwise return "waiting". (A real service blocks in select; here we observe
+    the closed channel deterministically.)'

@@ -1,0 +1,8 @@
+id: ex-parse-positive
+title: Parse a positive integer
+mode: tests
+instructions: 'Implement ParsePositive: valid positive integers return the value;
+  non-positive values return an error wrapping ErrNotPositive (declared for you).'
+topics:
+- errors
+- wrapping

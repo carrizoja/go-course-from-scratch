@@ -1,0 +1,7 @@
+id: ex-sum-valuers
+title: Sum values behind an interface
+mode: tests
+instructions: 'Implement SumValues: total the Value() of every item. The Valuer interface
+  is given; nil items are skipped.'
+topics:
+- interfaces

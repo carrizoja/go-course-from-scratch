@@ -1,0 +1,35 @@
+id: level-2-types-and-errors/errors-as-values
+title: Errors as values
+description: Create, wrap, and inspect errors with errors.Is and errors.As.
+order: 3
+topics:
+- errors
+- wrapping
+blocks:
+- id: t1
+  type: text
+  body: "Errors are ordinary values implementing the error interface. Return them,\
+    \ do not panic for expected failures. Wrap with `fmt.Errorf(\"context: %w\", err)`\
+    \ to add context while preserving the chain, then test with errors.Is (value)\
+    \ or errors.As (type).\n\n```go\nvar ErrNotPositive = errors.New(\"not positive\"\
+    )\n\nfunc ParsePositive(s string) (int, error) {\n\tn, err := strconv.Atoi(s)\n\
+    \tif err != nil { return 0, fmt.Errorf(\"parse %q: %w\", s, err) }\n\tif n <=\
+    \ 0 { return 0, fmt.Errorf(\"%d: %w\", n, ErrNotPositive) }\n\treturn n, nil\n\
+    }\n```\n\nChecking `errors.Is(err, ErrNotPositive)` walks the wrap chain, so callers\
+    \ detect the sentinel without string matching. Handle errors where they occur;\
+    \ do not log-and-return duplicates higher up."
+- id: q1
+  type: mcq
+  prompt: Which verb wraps an error so errors.Is still finds the sentinel?
+  options:
+  - '%w'
+  - '%s'
+  - '%v'
+  correctIndex: 0
+  explanation: '%w wraps the error into the chain; %v only formats it.'
+- id: x1
+  type: exercise
+  exerciseId: ex-parse-positive
+  title: Parse a positive integer
+  instructions: 'Implement ParsePositive: valid positive integers return the value;
+    non-positive values return an error wrapping ErrNotPositive (declared for you).'

@@ -1,0 +1,29 @@
+id: level-1-foundations/functions-and-multiple-returns
+title: Functions and multiple return values
+description: Define functions and return several values at once.
+order: 4
+topics:
+- functions
+- returns
+blocks:
+- id: t1
+  type: text
+  body: "Functions are declared with `func`, named or result parameters, and a return\
+    \ type when they return values. Go functions can return multiple values, which\
+    \ makes patterns like `(value, error)` natural.\n\n```go\nfunc divmod(a, b int)\
+    \ (int, int) {\n\treturn a / b, a % b\n}\n```\n\nMultiple return values are returned\
+    \ together in one `return` statement, and callers assign them one by one. There\
+    \ are no tuples to unpack manually."
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: call divmod so `q` gets the quotient and `r` the remainder.
+    ___'
+  blanks:
+  - - q, r := divmod(10, 3)
+  explanation: Multiple results are assigned to multiple variables in a single statement.
+- id: x1
+  type: exercise
+  exerciseId: ex-divmod
+  title: Implement divmod
+  instructions: Implement Divmod so it returns the quotient and remainder. You may
+    assume b is never zero in the tests.

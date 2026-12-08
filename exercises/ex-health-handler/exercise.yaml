@@ -1,0 +1,8 @@
+id: ex-health-handler
+title: Write a JSON health handler
+mode: tests
+instructions: Implement HealthHandler so it responds 200 with body {"status":"ok"}
+  and Content-Type application/json. The hidden tests use httptest.
+topics:
+- http
+- routing

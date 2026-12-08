@@ -1,0 +1,40 @@
+id: level-3-interfaces-and-testing/interfaces
+title: Interfaces
+description: 'Define behavior, not types: small interfaces satisfy many types.'
+order: 1
+topics:
+- interfaces
+blocks:
+- id: t1
+  type: text
+  body: 'An interface lists method signatures. A type satisfies the interface implicitly
+    by implementing those methods — no `implements` keyword. Functions accept interfaces
+    to stay flexible: depend on the smallest behavior you need.
+
+
+    ```go
+
+    type Stringer interface { String() string }
+
+
+    func Print(s Stringer) { fmt.Println(s.String()) }
+
+    ```
+
+
+    Implicit satisfaction means test doubles are just types with the right methods.
+    If a function only calls one method, accept a one-method interface so callers
+    can pass almost anything.'
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: declare an interface with a single method Value() int.
+    ___'
+  blanks:
+  - - type Valuer interface { Value() int }
+  explanation: Interfaces are `type Name interface { Method() Ret }`.
+- id: x1
+  type: exercise
+  exerciseId: ex-sum-valuers
+  title: Sum values behind an interface
+  instructions: 'Implement SumValues: total the Value() of every item. The Valuer
+    interface is given; nil items are skipped.'

@@ -1,0 +1,8 @@
+id: ex-parallel-sum
+title: Sum with goroutines and a WaitGroup
+mode: tests
+instructions: 'Implement ParallelSum: spawn one goroutine per element that adds into
+  a shared variable guarded by a mutex... simpler: use a channel. Return the total.'
+topics:
+- goroutines
+- concurrency

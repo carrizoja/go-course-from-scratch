@@ -1,0 +1,30 @@
+id: level-5-web-and-data/json-encoding-and-decoding
+title: JSON encoding and decoding
+description: Struct tags, Marshal/Unmarshal, and streaming decoders.
+order: 2
+topics:
+- json
+- encoding
+blocks:
+- id: t1
+  type: text
+  body: "encoding/json maps structs to JSON using field names or `json:\"name\"` tags.\
+    \ Marshal produces bytes; Unmarshal fills a struct. For streams, json.Decoder\
+    \ reads one value at a time from an io.Reader — perfect for request bodies.\n\n\
+    ```go\ntype Point struct {\n\tX int `json:\"x\"`\n\tY int `json:\"y\"`\n}\n```\n\
+    \nUnmarshal is case-insensitive on keys when tags are absent, which surprises\
+    \ everyone once. DisallowUnknownFields on a Decoder catches client typos in APIs.\
+    \ Numbers decode to float64 in `any`; decode into typed structs when you know\
+    \ the shape."
+- id: q1
+  type: blank
+  prompt: 'Fill in the blank: decode JSON from data into the struct p. ___'
+  blanks:
+  - - json.Unmarshal(data, &p)
+  explanation: Unmarshal takes the bytes and a pointer to the destination.
+- id: x1
+  type: exercise
+  exerciseId: ex-decode-point
+  title: Decode a JSON point
+  instructions: The Point type with json tags is given. Implement DecodePoint so valid
+    JSON like {"x":3,"y":4} returns Point{3,4}; invalid JSON returns an error.

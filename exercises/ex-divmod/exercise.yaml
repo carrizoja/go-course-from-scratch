@@ -1,0 +1,8 @@
+id: ex-divmod
+title: Implement divmod
+mode: tests
+instructions: Implement Divmod so it returns the quotient and remainder. You may assume
+  b is never zero in the tests.
+topics:
+- functions
+- returns

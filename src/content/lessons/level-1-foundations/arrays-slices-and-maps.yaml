@@ -1,0 +1,51 @@
+id: level-1-foundations/arrays-slices-and-maps
+title: Arrays, slices and maps
+description: Fixed arrays, flexible slices, and hash maps.
+order: 5
+topics:
+- slices
+- maps
+blocks:
+- id: t1
+  type: text
+  body: 'Arrays have a fixed length that is part of their type. Slices are views over
+    an underlying array: a slice header holds a pointer to the first element, a length,
+    and a capacity. Maps associate keys with values and grow as needed.
+
+
+    ```go
+
+    xs := []int{10, 20, 30}
+
+    ys := xs[1:3] // len 2, cap 3
+
+    m := map[string]int{"a": 1}
+
+    ```
+
+
+    Appending to a slice may reallocate its backing array when capacity runs out.
+    That is why `append` returns a new slice header that you must keep.'
+- id: d1
+  type: diagram
+  title: Slice header over a backing array
+  alt: Diagram of a slice header with pointer, length 2 and capacity 3 over a backing
+    array holding 10, 20, 30
+  description: 'Backing array: [10 | 20 | 30]. The slice xs[1:3] has header (ptr ->
+    element 20, len=2, cap=3): it sees 20 and 30, and may grow one more element before
+    reallocating.'
+- id: q1
+  type: mcq
+  prompt: A slice header contains which three things?
+  options:
+  - pointer, length, capacity
+  - start, middle, end
+  - value, type, capacity
+  correctIndex: 0
+  explanation: A slice header is (pointer to backing array, length, capacity).
+- id: x1
+  type: exercise
+  exerciseId: ex-sum-slice
+  title: Sum a slice
+  instructions: Implement Sum so it returns the sum of all elements. An empty slice
+    sums to 0.

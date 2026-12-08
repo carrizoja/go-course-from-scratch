@@ -1,0 +1,42 @@
+id: level-2-types-and-errors/structs-and-methods
+title: Structs and methods
+description: Bundle data in structs and attach behavior with methods.
+order: 1
+topics:
+- structs
+- methods
+blocks:
+- id: t1
+  type: text
+  body: 'A struct groups fields under names. Methods add behavior: `func (r Rectangle)
+    Area() int` makes Area callable on any Rectangle value. Choosing a pointer receiver
+    lets a method modify the receiver.
+
+
+    ```go
+
+    type Rectangle struct { Width, Height int }
+
+
+    func (r Rectangle) Area() int { return r.Width * r.Height }
+
+    ```
+
+
+    Struct literals use field names (`Rectangle{Width: 3, Height: 4}`), which stays
+    readable when fields are reordered. Embedding, covered in Level 3, composes structs.'
+- id: q1
+  type: mcq
+  prompt: Which receiver lets Area modify the rectangle?
+  options:
+  - func (r *Rectangle) Area()
+  - func (r Rectangle) Area()
+  - func (r &Rectangle) Area()
+  correctIndex: 0
+  explanation: A pointer receiver `*Rectangle` receives the address, so assignments
+    affect the original value.
+- id: x1
+  type: exercise
+  exerciseId: ex-rectangle-area
+  title: Implement Rectangle.Area
+  instructions: Implement Area so it returns Width*Height. The Rectangle type is given.

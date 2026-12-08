@@ -1,0 +1,46 @@
+id: level-2-types-and-errors/packages-and-modules
+title: Packages and modules
+description: Organize code into packages; module paths define importable units.
+order: 5
+topics:
+- packages
+- modules
+blocks:
+- id: t1
+  type: text
+  body: 'Every file declares `package name`. Files in one directory form one package.
+    A module (go.mod) groups packages under a module path such as `example.com/pulse`,
+    and imports use that path. Keep the package you are in simple: `main` for executables,
+    descriptive nouns for libraries.
+
+
+    ```go
+
+    module example.com/pulse
+
+
+    go 1.23
+
+
+    require github.com/pkg/errors v0.9.1
+
+    ```
+
+
+    `go mod tidy` maintains go.mod and go.sum. Import cycles are forbidden, which
+    pushes designs toward small packages with one-way dependencies.'
+- id: q1
+  type: mcq
+  prompt: What does `go mod tidy` maintain?
+  options:
+  - go.mod and go.sum requirements
+  - only README files
+  - the binary size
+  correctIndex: 0
+  explanation: go mod tidy updates go.mod/go.sum so imports resolve reproducibly.
+- id: x1
+  type: exercise
+  exerciseId: ex-join-path
+  title: Join URL path segments
+  instructions: 'Implement JoinPath: trim leading/trailing slashes from each part,
+    drop empties, and join the rest with ''/''. JoinPath() is "".'

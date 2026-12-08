@@ -1,0 +1,8 @@
+id: ex-validate-config
+title: Validate application config
+mode: tests
+instructions: 'The Config type is given. Implement Validate: Addr must be non-empty
+  and Port must be in 1..65535. Return a descriptive error otherwise.'
+topics:
+- architecture
+- layout
