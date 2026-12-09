@@ -46,6 +46,12 @@ const mock = !hasSupabase && isMockAuth();
           errorBox.classList.remove('hidden');
         }
 
+        // Returning with Back from GitHub can restore this page from the
+        // back/forward cache with the button still disabled; re-enable it.
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted && button) button.disabled = false;
+        });
+
         button?.addEventListener('click', async () => {
           const { supabaseUrl, supabaseKey, next } = button.dataset;
           if (!supabaseUrl || !supabaseKey) {
