@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
 import { createRequestSupabase, isSupabaseConfigured } from '../../lib/supabase.js';
+import { safeRedirectPath } from '../../domain/redirect.js';
 
 export const GET: APIRoute = async (context) => {
   const url = new URL(context.request.url);
   const code = url.searchParams.get('code');
-  const nextParam = url.searchParams.get('next') ?? '/dashboard';
-  const next = nextParam.startsWith('/') ? nextParam : '/dashboard';
+  const next = safeRedirectPath(url.searchParams.get('next'));
 
   if (url.searchParams.get('error')) {
     return context.redirect('/auth/signin?error=cancelled');
