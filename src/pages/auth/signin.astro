@@ -25,22 +25,48 @@ const mock = !hasSupabase && isMockAuth();
         type="button"
         data-supabase-url={import.meta.env.SUPABASE_URL ?? process.env.SUPABASE_URL}
         data-supabase-key={import.meta.env.SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY}
+        data-next={next}
         class="rounded bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900"
       >
         Sign in with GitHub
       </button>
-      <script is:inline define:vars={{ next }}>
-        document.getElementById('github-signin')?.addEventListener('click', async () => {
-          const { createClient } = await import('@supabase/supabase-js');
-          const host = document.getElementById('github-signin');
-          const url = host?.dataset.supabaseUrl;
-          const key = host?.dataset.supabaseKey;
-          if (!url || !key) return;
-          const supabase = createClient(url, key);
-          await supabase.auth.signInWithOAuth({
-            provider: 'github',
-            options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
-          });
+      <p id="github-signin-error" class="mt-3 hidden rounded bg-red-100 px-3 py-2 text-red-900 dark:bg-red-950 dark:text-red-200" role="alert"></p>
+      <script>
+        // Processed (not is:inline) so Vite bundles the npm import for the browser.
+        // createBrowserClient uses the PKCE flow and stores the code verifier in a
+        // cookie, so the server callback can exchange ?code= for a session.
+        import { createBrowserClient } from '@supabase/ssr';
+
+        const button = document.getElementById('github-signin') as HTMLButtonElement | null;
+        const errorBox = document.getElementById('github-signin-error');
+
+        function showError(message: string) {
+          if (!errorBox) return;
+          errorBox.textContent = message;
+          errorBox.classList.remove('hidden');
+        }
+
+        button?.addEventListener('click', async () => {
+          const { supabaseUrl, supabaseKey, next } = button.dataset;
+          if (!supabaseUrl || !supabaseKey) {
+            showError('Sign-in is not configured correctly. Please try again later.');
+            return;
+          }
+          button.disabled = true;
+          try {
+            const supabase = createBrowserClient(supabaseUrl, supabaseKey);
+            const { error } = await supabase.auth.signInWithOAuth({
+              provider: 'github',
+              options: {
+                redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next ?? '/dashboard')}`,
+              },
+            });
+            if (error) throw error;
+          } catch (err) {
+            console.error('GitHub sign-in failed', err);
+            showError('Could not start GitHub sign-in. Please try again.');
+            button.disabled = false;
+          }
         });
       </script>
     </div>
