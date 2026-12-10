@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PlaygroundCodeRunner } from '../src/adapters/playground.js';
 import { loadExercise, listExerciseIds } from '../src/adapters/exerciseLoader.js';
 import { MemoryProgressRepository } from '../src/adapters/memoryRepo.js';
+import { SupabaseProgressRepository } from '../src/adapters/supabaseRepo.js';
 import { PlaygroundUnavailableError } from '../src/ports/index.js';
 
 describe('PlaygroundCodeRunner adapter (recorded fixtures)', () => {
@@ -119,5 +120,41 @@ describe('MemoryProgressRepository', () => {
     expect(await repo.listCompletions('u1')).toEqual([]);
     expect(await repo.listAttempts('u1')).toEqual([]);
     expect(await repo.listMilestones('u1')).toEqual([]);
+  });
+});
+
+describe('SupabaseProgressRepository', () => {
+  it('returns existing completion when PostgREST ignoreDuplicates yields 0 rows on re-answer', async () => {
+    const preserved = {
+      lesson_id: 'level-1-foundations/hello-go',
+      block_id: 'q1',
+      completed_at: '2026-12-08T12:00:00.000Z',
+    };
+    const fakeSupabase = {
+      from: () => ({
+        upsert: () => ({
+          select: () => ({
+            maybeSingle: async () => ({ data: null, error: null }),
+          }),
+        }),
+        select: () => ({
+          eq: () => ({
+            eq: () => ({
+              eq: () => ({
+                single: async () => ({ data: preserved, error: null }),
+              }),
+            }),
+          }),
+        }),
+      }),
+    };
+
+    const repo = new SupabaseProgressRepository(fakeSupabase as never);
+    const rec = await repo.recordBlock('00000000-0000-0000-0000-000000000001', preserved.lesson_id, preserved.block_id);
+    expect(rec).toEqual({
+      lessonId: preserved.lesson_id,
+      blockId: preserved.block_id,
+      completedAt: preserved.completed_at,
+    });
   });
 });

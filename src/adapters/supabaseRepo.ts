@@ -23,9 +23,25 @@ export class SupabaseProgressRepository implements ProgressRepository {
         { onConflict: 'user_id,lesson_id,block_id', ignoreDuplicates: true },
       )
       .select('lesson_id, block_id, completed_at')
-      .single();
+      .maybeSingle();
     if (error) throw new Error(`recordBlock failed: ${error.message}`);
-    return { lessonId: data.lesson_id, blockId: data.block_id, completedAt: data.completed_at };
+    if (data) {
+      return { lessonId: data.lesson_id, blockId: data.block_id, completedAt: data.completed_at };
+    }
+    // PostgREST returns 0 rows on ON CONFLICT DO NOTHING; read the preserved row.
+    const existing = await this.supabase
+      .from('block_progress')
+      .select('lesson_id, block_id, completed_at')
+      .eq('user_id', userId)
+      .eq('lesson_id', lessonId)
+      .eq('block_id', blockId)
+      .single();
+    if (existing.error) throw new Error(`recordBlock failed: ${existing.error.message}`);
+    return {
+      lessonId: existing.data.lesson_id,
+      blockId: existing.data.block_id,
+      completedAt: existing.data.completed_at,
+    };
   }
 
   async listCompletions(userId: string): Promise<CompletionRecord[]> {

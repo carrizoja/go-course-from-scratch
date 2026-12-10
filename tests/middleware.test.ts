@@ -122,4 +122,64 @@ describe('auth middleware', () => {
     expect(res.status).toBe(200);
     expect(next).toHaveBeenCalledOnce();
   });
+
+  it.each([
+    ['/dashboard/', '/auth/signin?next=%2Fdashboard%2F'],
+    ['/settings//', '/auth/signin?next=%2Fsettings%2F%2F'],
+    ['/milestones/pulse-v0.1?msg=invalid', '/auth/signin?next=%2Fmilestones%2Fpulse-v0.1%3Fmsg%3Dinvalid'],
+  ])(
+    'normalizes trailing slashes and preserves query strings when redirecting %s to %s',
+    async (pathname, expectedLocation) => {
+      vi.stubEnv('SUPABASE_URL', '');
+      vi.stubEnv('SUPABASE_ANON_KEY', '');
+      vi.stubEnv('DEV_MOCK_AUTH', '1');
+
+      const next = vi.fn(async () => new Response('ok', { status: 200 }));
+      const res = await (onRequest as unknown as (ctx: unknown, next: () => Promise<Response>) => Promise<Response>)(
+        makeContext(pathname),
+        next,
+      );
+
+      expect(res.status).toBe(302);
+      expect(res.headers.get('Location')).toBe(expectedLocation);
+      expect(next).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(['/api', '/api/', '/api/run/', '/api/unknown', '/api/progress/blocks/'])(
+    'rejects anonymous requests to trailing-slash, root, or unknown API path %s with 401',
+    async (pathname) => {
+      vi.stubEnv('SUPABASE_URL', '');
+      vi.stubEnv('SUPABASE_ANON_KEY', '');
+      vi.stubEnv('DEV_MOCK_AUTH', '1');
+
+      const next = vi.fn(async () => new Response('ok', { status: 200 }));
+      const res = await (onRequest as unknown as (ctx: unknown, next: () => Promise<Response>) => Promise<Response>)(
+        makeContext(pathname),
+        next,
+      );
+
+      expect(res.status).toBe(401);
+      expect(await res.json()).toEqual({ error: 'unauthorized' });
+      expect(next).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(['/api/me/', '/api/auth/signout/', '/api-docs', '/dashboard-overview', '///'])(
+    'allows anonymous requests to trailing-slash public API routes and non-matching prefix lookalikes (%s)',
+    async (pathname) => {
+      vi.stubEnv('SUPABASE_URL', '');
+      vi.stubEnv('SUPABASE_ANON_KEY', '');
+      vi.stubEnv('DEV_MOCK_AUTH', '1');
+
+      const next = vi.fn(async () => new Response('ok', { status: 200 }));
+      const res = await (onRequest as unknown as (ctx: unknown, next: () => Promise<Response>) => Promise<Response>)(
+        makeContext(pathname),
+        next,
+      );
+
+      expect(res.status).toBe(200);
+      expect(next).toHaveBeenCalledOnce();
+    },
+  );
 });
