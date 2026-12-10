@@ -13,6 +13,7 @@ interface Props {
 
 export default function Mcq({ lessonId, blockId, prompt, options, correctIndex, explanation, signedIn }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
+  const authCheckRef = useRef<Promise<boolean> | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
@@ -25,7 +26,15 @@ export default function Mcq({ lessonId, blockId, prompt, options, correctIndex, 
       const idx = Number(preChecked.value);
       if (!Number.isNaN(idx)) setSelected(idx);
     }
-    fetch('/api/me').then((r) => (r.ok ? r.json() : { user: null })).then((d) => setIsSignedIn(!!d.user)).catch(() => undefined);
+    const check = fetch('/api/me')
+      .then((r) => (r.ok ? r.json() : { user: null }))
+      .then((d) => {
+        const authed = !!d.user;
+        setIsSignedIn(authed);
+        return authed;
+      })
+      .catch(() => false);
+    authCheckRef.current = check;
   }, []);
 
   const submit = (e: React.FormEvent) => {
@@ -33,11 +42,13 @@ export default function Mcq({ lessonId, blockId, prompt, options, correctIndex, 
     if (selected === null) return;
     if (selected === correctIndex) {
       setFeedback('correct');
-      if (isSignedIn) {
-        void saveBlockWithRetry(lessonId, blockId, () => setSaveWarning(true)).then((ok) => {
+      const resolveAuth = authCheckRef.current ?? Promise.resolve(isSignedIn);
+      void resolveAuth.then((authed) => {
+        if (!authed) return;
+        return saveBlockWithRetry(lessonId, blockId, () => setSaveWarning(true)).then((ok) => {
           if (ok) setSaveWarning(false);
         });
-      }
+      });
     } else {
       setFeedback('wrong');
     }

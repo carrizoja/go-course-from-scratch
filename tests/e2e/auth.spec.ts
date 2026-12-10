@@ -27,7 +27,7 @@ test('middleware protects API routes with 401 while keeping /api/me public', asy
       request.post('/api/progress/blocks', {
         data: { lessonId: 'level-1-foundations/hello-go', blockId: 'q1' },
       }),
-    () => request.post('/api/progress/reset'),
+    () => request.post('/api/progress/reset', { data: {} }),
     () => request.get('/api/milestones'),
     () => request.post('/api/milestones', { data: { milestoneId: 'pulse-v0.1', repoUrl: 'https://github.com/a/b' } }),
     () =>
@@ -76,7 +76,9 @@ test('GitHub OAuth sign-in returns visitor back to dashboard and preserves safe 
     await page.getByRole('button', { name: 'Sign in with GitHub' }).click();
     await expect.poll(() => oauthAuthorizeUrl).toContain('provider=github');
     expect(oauthAuthorizeUrl).toContain('code_challenge=');
-    expect(decodeURIComponent(oauthAuthorizeUrl)).toContain('/auth/callback?next=/dashboard');
+    const redirectTo = new URL(oauthAuthorizeUrl).searchParams.get('redirect_to') ?? '';
+    expect(redirectTo).toContain('/auth/callback');
+    expect(new URL(redirectTo).searchParams.get('next')).toBe('/dashboard');
     await page.unroute('**/auth/v1/authorize**');
     await page.goto('/auth/signin?next=%2Fdashboard');
   }

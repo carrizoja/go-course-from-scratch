@@ -74,15 +74,17 @@ test('MCQ: wrong then correct answer, keyboard-only, saved for signed-in learner
   await form.getByRole('button', { name: 'Check answer' }).click();
   await expect(form).toContainText('Correct');
 
-  // Completion persisted server-side for this mock user.
-  const saved = await page.evaluate(async () => {
-    const r = await fetch('/api/progress?course=1');
-    const d = await r.json();
-    return d.completions;
-  });
-  expect(saved).toContainEqual(
-    expect.objectContaining({ lessonId: SLICES_ID, blockId: 'q1' }),
-  );
+  // Completion persisted server-side (poll so async /api/progress/blocks completes over HTTPS).
+  await expect
+    .poll(async () => {
+      const saved = await page.evaluate(async () => {
+        const r = await fetch('/api/progress?course=1');
+        const d = await r.json();
+        return d.completions as { lessonId: string; blockId: string }[];
+      });
+      return saved.some((c) => c.lessonId === SLICES_ID && c.blockId === 'q1');
+    })
+    .toBe(true);
 });
 
 test('fill-in-the-blank trims whitespace and marks each blank', async ({ page }) => {
@@ -231,6 +233,7 @@ test('progress reset returns dashboard to 0% and keeps the account signed in', a
     });
   });
   await page.goto('/settings');
+  await expect(page.locator('[data-settings-hydrated="true"]')).toBeVisible();
   await page.getByRole('button', { name: 'Reset progress', exact: true }).click();
   await page.getByRole('button', { name: 'Yes, reset everything' }).click();
   await page.waitForNavigation({ waitUntil: 'load' }).catch(() => undefined);
@@ -250,6 +253,7 @@ test('account deletion requires typing DELETE and wipes progress', async ({ page
     });
   });
   await page.goto('/settings');
+  await expect(page.locator('[data-settings-hydrated="true"]')).toBeVisible();
   const deleteBtn = page.getByRole('button', { name: 'Delete account', exact: true });
   await expect(deleteBtn).toBeDisabled();
   await page.getByLabel(/Type DELETE/).fill('DELETE');
