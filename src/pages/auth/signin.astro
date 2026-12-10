@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { isSupabaseConfigured, isMockAuth } from '../../lib/supabase.js';
+import { isSupabaseConfigured, isMockAuth, supabaseEnv } from '../../lib/supabase.js';
 
 export const prerender = false;
 
 const cancelled = Astro.url.searchParams.get('error') !== null || Astro.url.searchParams.get('cancelled') !== null;
 const next = Astro.url.searchParams.get('next') ?? '/dashboard';
+const sbEnv = supabaseEnv();
 const hasSupabase = isSupabaseConfigured();
 const mock = !hasSupabase && isMockAuth();
 ---
@@ -23,8 +24,8 @@ const mock = !hasSupabase && isMockAuth();
       <button
         id="github-signin"
         type="button"
-        data-supabase-url={import.meta.env.SUPABASE_URL ?? process.env.SUPABASE_URL}
-        data-supabase-key={import.meta.env.SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY}
+        data-supabase-url={sbEnv?.url}
+        data-supabase-key={sbEnv?.anonKey}
         data-next={next}
         class="rounded bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900"
       >

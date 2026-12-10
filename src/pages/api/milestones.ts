@@ -7,10 +7,10 @@ import {
   type RepoVerifier,
 } from '../../ports/index.js';
 import { GitHubRepoVerifier } from '../../adapters/github.js';
+import { envVal } from '../../lib/supabase.js';
 
 export const verifierDeps: { createVerifier: () => RepoVerifier } = {
-  createVerifier: () =>
-    new GitHubRepoVerifier(fetch, (import.meta.env.GITHUB_TOKEN ?? process.env.GITHUB_TOKEN) || undefined),
+  createVerifier: () => new GitHubRepoVerifier(fetch, envVal('GITHUB_TOKEN') || undefined),
 };
 
 export const INVALID_URL_MESSAGE = 'Enter a public GitHub repository URL, like https://github.com/you/pulse.';

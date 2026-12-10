@@ -2,10 +2,11 @@ import { createServerClient, parseCookieHeader, serializeCookieHeader } from '@s
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { APIContext } from 'astro';
 
-function envVal(name: string): string | undefined {
-  // process.env first: Astro/Vite may define import.meta.env.<KEY> as ''
-  // for shell variables, which would shadow the real value with ??.
-  return process.env[name] ?? import.meta.env?.[name];
+export function envVal(name: string): string | undefined {
+  // process.env first for runtime SSR (Vercel preview/production) and test overrides.
+  // Only fall back to Vite's import.meta.env in local dev so `astro build` never
+  // serializes build-machine .env values into the serverless bundle.
+  return process.env[name] ?? (import.meta.env.DEV ? import.meta.env?.[name] : undefined);
 }
 
 export function supabaseEnv(): { url: string; anonKey: string; serviceRoleKey?: string } | null {
