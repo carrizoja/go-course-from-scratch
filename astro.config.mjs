@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   output: 'server',
-  adapter: vercel({ isr: false }),
+  adapter: vercel({ isr: false, maxDuration: 30 }),
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },
 });

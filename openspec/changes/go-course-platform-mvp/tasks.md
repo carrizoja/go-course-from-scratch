@@ -19,7 +19,7 @@
 
 - [x] 3.1 Set up the Supabase CLI local stack and migrations for profiles, block_progress, exercise_attempts, milestone_submissions and run_quota (design D7), with cascade deletes; verify `supabase db reset` applies cleanly
 - [x] 3.2 Add RLS policies (owner-only read/write; no learner insert on exercise_attempts) and the RPCs `record_attempt` and `consume_run_quota`; verify with database tests that learner A can neither read nor write learner B's rows and cannot insert attempts
-- [ ] 3.3 Configure GitHub OAuth via Supabase Auth with `@supabase/ssr` cookie sessions and Astro middleware that protects the dashboard, settings, milestone and API routes; verify with e2e tests sign-in, the cancelled-authorization message, and redirect back to the dashboard
+- [x] 3.3 Configure GitHub OAuth via Supabase Auth with `@supabase/ssr` cookie sessions and Astro middleware that protects the dashboard, settings, milestone and API routes; verify with e2e tests sign-in, the cancelled-authorization message, and redirect back to the dashboard
 - [x] 3.4 Implement sign-out and account deletion (typed `DELETE` confirmation, service-role delete, cascade); verify with e2e tests that a deleted account's data is gone and that signing in again starts fresh
 - [x] 3.5 Document environment variables and local setup in the README; verify a fresh clone runs by following the README
 

@@ -1,15 +1,8 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { signIn } from './helpers/auth.js';
 
 const LESSON = '/lessons/level-1-foundations/arrays-slices-and-maps';
 const SLICES_ID = 'level-1-foundations/arrays-slices-and-maps';
-
-async function signIn(page: Page, userId = 'e2e-user') {
-  await page.goto('/auth/signin');
-  await page.getByLabel(/Demo user id/).fill(userId);
-  await page.getByRole('button', { name: /Sign in with GitHub/ }).click();
-  await expect(page).toHaveURL(/\/dashboard/);
-  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
-}
 
 test('course map lists levels, lessons in order, and milestones', async ({ page }) => {
   await page.goto('/');
@@ -66,7 +59,8 @@ test('visitors see the sign-in prompt and no Run/Check buttons', async ({ page }
 test('MCQ: wrong then correct answer, keyboard-only, saved for signed-in learner', async ({ page }) => {
   await signIn(page, 'e2e-mcq');
   await page.goto(LESSON);
-  const form = page.locator(`form[data-block="q1"]`);
+  const form = page.locator(`form[data-block="q1"][data-hydrated="true"]`);
+  await expect(form).toBeVisible();
   const wrong = form.getByLabel('start, middle, end');
   await wrong.focus();
   await page.keyboard.press('Space');

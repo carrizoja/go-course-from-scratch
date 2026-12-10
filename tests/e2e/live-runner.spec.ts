@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { signIn as authSignIn } from './helpers/auth.js';
 
 /**
  * Live e2e against the real Go Playground (through /api/run).
@@ -7,12 +8,7 @@ import { test, expect, type Page } from '@playwright/test';
 test.describe.configure({ timeout: 120_000 });
 
 async function signIn(page: Page, userId: string) {
-  await page.goto('/auth/signin');
-  await page.getByLabel(/Demo user id/).fill(userId);
-  await page.getByRole('button', { name: /Sign in with GitHub/ }).click();
-  await expect(page).toHaveURL(/\/dashboard/);
-  // TzSync reloads the dashboard once to persist the tz cookie; let it settle.
-  await page.waitForLoadState('networkidle');
+  await authSignIn(page, userId, { waitForNetworkIdle: true });
 }
 
 async function gotoLesson(page: Page, url: string) {
