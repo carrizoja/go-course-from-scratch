@@ -73,7 +73,7 @@
 
 - [x] 10.1 Deploy to a Vercel preview with a Supabase staging project, and run the full e2e suite against it; verify all suites pass
 - [x] 10.2 Run Lighthouse and axe on the home page, a lesson and the dashboard; verify accessibility ≥ 95 and no critical axe violations
-- [ ] 10.3 Promote to production and walk through sign-in → lesson → Check → dashboard → milestone submission on the live site; verify each step works
+- [x] 10.3 Promote to production and walk through sign-in → lesson → Check → dashboard → milestone submission on the live site; verify each step works
 
 ## Workflow follow-up
 
