@@ -1,20 +1,27 @@
 import { defineMiddleware } from 'astro:middleware';
 import { createRequestSupabase, isSupabaseConfigured, isMockAuth } from './lib/supabase.js';
+import { unauthorized } from './lib/server.js';
 
 const PROTECTED_PREFIXES = ['/dashboard', '/settings', '/portfolio', '/milestones'];
+const PUBLIC_API_PATHS = new Set(['/api/me', '/api/auth/signout']);
 
 /**
  * Auth middleware (design D2): resolves the Supabase cookie session into
- * locals.user and guards learner-only pages. API routes are guarded by
- * their own handlers (they return 401 JSON instead of redirects).
+ * locals.user, guards learner-only pages with a redirect to /auth/signin,
+ * and rejects unauthenticated requests to protected /api/* routes with 401.
  * DEV_MOCK_AUTH=1 enables a cookie-based demo user for local e2e only,
  * when no Supabase project is configured.
  */
 export const onRequest = defineMiddleware(async (context, next) => {
-  const { request, locals, cookies, url } = context;
+  const { locals, cookies, url } = context;
   locals.user = null;
 
+  if (context.isPrerendered) {
+    return next();
+  }
+
   const pathname = url.pathname;
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
 
   if (isSupabaseConfigured()) {
     try {
@@ -41,9 +48,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
   }
 
-  const isProtected = PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
-  if (isProtected && !locals.user && !pathname.startsWith('/api/')) {
-    const nextParam = encodeURIComponent(pathname);
+  const isApiRoute = cleanPath === '/api' || cleanPath.startsWith('/api/');
+  if (isApiRoute) {
+    if (!PUBLIC_API_PATHS.has(cleanPath) && !locals.user) {
+      return unauthorized();
+    }
+    return next();
+  }
+
+  const isProtected = PROTECTED_PREFIXES.some((p) => cleanPath === p || cleanPath.startsWith(`${p}/`));
+  if (isProtected && !locals.user) {
+    const nextParam = encodeURIComponent(`${pathname}${url.search}`);
     return context.redirect(`/auth/signin?next=${nextParam}`);
   }
 

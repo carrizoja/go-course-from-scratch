@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { signIn } from './helpers/auth.js';
 
 async function expectNoCriticalAxe(page: import('@playwright/test').Page, label: string) {
   const results = await new AxeBuilder({ page }).analyze();
@@ -20,12 +21,7 @@ test('axe: lesson page has no critical violations', async ({ page }) => {
 });
 
 test('axe: dashboard heatmap has no critical violations', async ({ page }) => {
-  await page.goto('/auth/signin');
-  await page.getByLabel(/Demo user id/).fill('e2e-axe');
-  await page.getByRole('button', { name: /Sign in with GitHub/ }).click();
-  await expect(page).toHaveURL(/\/dashboard/);
-  // TzSync sets the tz cookie and reloads once on first visit; let it settle.
-  await page.waitForLoadState('networkidle');
+  await signIn(page, 'e2e-axe', { waitForNetworkIdle: true });
   await expect(page.getByTestId('heatmap')).toBeVisible();
   await expectNoCriticalAxe(page, 'dashboard');
 });

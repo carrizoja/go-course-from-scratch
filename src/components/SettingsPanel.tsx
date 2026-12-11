@@ -1,15 +1,27 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function SettingsPanel() {
+  const deleteInputRef = useRef<HTMLInputElement>(null);
+  const [hydrated, setHydrated] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetMsg, setResetMsg] = useState('');
   const [deleteText, setDeleteText] = useState('');
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    setHydrated(true);
+    const preTyped = deleteInputRef.current?.value;
+    if (preTyped) setDeleteText(preTyped);
+  }, []);
+
   const doReset = async () => {
     setBusy(true);
     try {
-      const res = await fetch('/api/progress/reset', { method: 'POST' });
+      const res = await fetch('/api/progress/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}',
+      });
       if (res.ok) {
         setResetMsg('Progress reset. Everything is back to 0%.');
         window.location.reload();
@@ -42,7 +54,7 @@ export default function SettingsPanel() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8" data-settings-hydrated={hydrated ? 'true' : undefined}>
       <section aria-labelledby="reset-heading">
         <h2 id="reset-heading" className="text-xl font-semibold">Reset progress</h2>
         <p className="mt-1 text-sm">
@@ -76,6 +88,7 @@ export default function SettingsPanel() {
           Type DELETE to confirm
         </label>
         <input
+          ref={deleteInputRef}
           id="delete-confirm"
           type="text"
           value={deleteText}

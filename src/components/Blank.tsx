@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { saveBlockWithRetry, SAVE_WARNING } from './progressClient';
 
 interface Props {
@@ -11,12 +11,21 @@ interface Props {
 }
 
 export default function Blank({ lessonId, blockId, prompt, blanks, explanation, signedIn }: Props) {
+  const authCheckRef = useRef<Promise<boolean> | null>(null);
   const [values, setValues] = useState<string[]>(blanks.map(() => ''));
   const [results, setResults] = useState<boolean[] | null>(null);
   const [saveWarning, setSaveWarning] = useState(false);
   const [isSignedIn, setIsSignedIn] = useState(signedIn);
   useEffect(() => {
-    fetch('/api/me').then((r) => (r.ok ? r.json() : { user: null })).then((d) => setIsSignedIn(!!d.user)).catch(() => undefined);
+    const check = fetch('/api/me')
+      .then((r) => (r.ok ? r.json() : { user: null }))
+      .then((d) => {
+        const authed = !!d.user;
+        setIsSignedIn(authed);
+        return authed;
+      })
+      .catch(() => false);
+    authCheckRef.current = check;
   }, []);
 
   const parts = prompt.split('___');
@@ -26,11 +35,13 @@ export default function Blank({ lessonId, blockId, prompt, blanks, explanation, 
     const res = values.map((v, i) => (blanks[i] ?? []).some((a) => a.trim() === v.trim()));
     setResults(res);
     if (res.every(Boolean)) {
-      if (isSignedIn) {
-        void saveBlockWithRetry(lessonId, blockId, () => setSaveWarning(true)).then((ok) => {
+      const resolveAuth = authCheckRef.current ?? Promise.resolve(isSignedIn);
+      void resolveAuth.then((authed) => {
+        if (!authed) return;
+        return saveBlockWithRetry(lessonId, blockId, () => setSaveWarning(true)).then((ok) => {
           if (ok) setSaveWarning(false);
         });
-      }
+      });
     }
   };
 
