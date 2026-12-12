@@ -4,6 +4,8 @@ import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // Public origin, used for absolute URLs in link previews (prerendered pages have no live request origin).
+  site: 'https://go-course-from-scratch.vercel.app',
   output: 'server',
   adapter: vercel({ isr: false, maxDuration: 30 }),
   security: {

@@ -10,9 +10,11 @@ const { title = 'Go from Scratch to Pro' } = Astro.props;
 const siteName = 'Go from Scratch to Pro';
 const pageTitle = `${title} — ${siteName}`;
 const description = 'An interactive, project-driven Go course from zero to production-grade Go.';
-// Social previews need absolute URLs; the site is server-rendered, so the request origin is the public one.
-const pageUrl = new URL(Astro.url.pathname, Astro.url.origin).toString();
-const ogImage = new URL('/og-image.png', Astro.url.origin).toString();
+// Social previews need absolute URLs. Use the configured public origin (`site`):
+// prerendered pages are built without a live request, so Astro.url.origin would be the build host.
+const publicOrigin = Astro.site ?? new URL('https://go-course-from-scratch.vercel.app');
+const pageUrl = new URL(Astro.url.pathname, publicOrigin).toString();
+const ogImage = new URL('/og-image.png', publicOrigin).toString();
 ---
 
 <!doctype html>
